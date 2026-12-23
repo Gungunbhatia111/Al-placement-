@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import DashboardLayout from "../layouts/DashboardLayout.jsx";
 import { updateMe } from "../api/auth.js";
+import { getJobs } from "../api/jobs.js";
 import "./Jobs.css";
 
 const STORAGE_KEY = "placementAppliedJobs";
@@ -114,11 +115,22 @@ function getStoredApplications() {
 }
 
 function calculateJobMatch(user, job) {
-  const userSkills = new Set((user?.skills || []).map((s) => s.toLowerCase()));
+  const extractedSkills = [
+    ...(user?.skills || []),
+    ...(user?.resume?.skills || []),
+  ];
+  const userSkills = new Set(extractedSkills.map((s) => (typeof s === "string" ? s.toLowerCase() : "")));
   const requiredSkills = job.skills || [];
 
   if (userSkills.size === 0) {
-    return { score: null, label: "Insufficient data to evaluate", tone: "neutral", matchedSkills: [], missingSkills: requiredSkills };
+    return {
+      score: null,
+      label: "Profile Incomplete",
+      tone: "neutral",
+      matchedSkills: [],
+      missingSkills: requiredSkills,
+      whyYouMatch: "Complete your profile or upload your resume in the ATS reviewer to calculate your match score and uncover skill gaps.",
+    };
   }
 
   const matchedSkills = requiredSkills.filter((s) => userSkills.has(s.toLowerCase()));
@@ -202,7 +214,24 @@ function JobDetailModal({ job, user, application, onClose, onSaveApplication }) 
   const match = useMemo(() => calculateJobMatch(user, job), [user, job]);
   const [pipelineStatus, setPipelineStatus] = useState(application?.status || "Saved");
   const [notes, setNotes] = useState(application?.notes || "");
+  const [saving, setSaving] = useState(false);
   const token = localStorage.getItem("token");
+
+  const syncApplication = async (updated) => {
+    onSaveApplication(updated);
+    if (token) {
+      try {
+        setSaving(true);
+        const existingApps = user?.applications || [];
+        const nextApps = [updated, ...existingApps.filter((a) => a.jobId !== job.id)];
+        await updateMe(token, { applications: nextApps });
+      } catch (err) {
+        console.warn("Could not sync application to server, saved locally:", err.message);
+      } finally {
+        setSaving(false);
+      }
+    }
+  };
 
   const handleStatusUpdate = async (newStatus) => {
     setPipelineStatus(newStatus);
@@ -216,17 +245,21 @@ function JobDetailModal({ job, user, application, onClose, onSaveApplication }) 
       deadline: job.deadline,
       savedAt: new Date().toISOString(),
     };
-    onSaveApplication(updated);
+    await syncApplication(updated);
+  };
 
-    if (token) {
-      try {
-        const existingApps = user?.applications || [];
-        const nextApps = [updated, ...existingApps.filter((a) => a.jobId !== job.id)];
-        await updateMe(token, { applications: nextApps });
-      } catch {
-        // Fallback local persistence
-      }
-    }
+  const handleNotesBlur = async () => {
+    const updated = {
+      jobId: job.id,
+      company: job.company,
+      role: job.role,
+      packageLpa: job.packageLpa,
+      status: pipelineStatus,
+      notes,
+      deadline: job.deadline,
+      savedAt: application?.savedAt || new Date().toISOString(),
+    };
+    await syncApplication(updated);
   };
 
   const handlePrepareInterview = () => {
@@ -254,7 +287,7 @@ function JobDetailModal({ job, user, application, onClose, onSaveApplication }) 
         {/* MATCH BREAKDOWN */}
         <div className="cmd-modal-match-box">
           <div className="cmd-modal-match-header">
-            <span className="cmd-modal-match-val">Overall Match: <b>{match.score ? `${match.score}%` : "N/A"}</b></span>
+            <span className="cmd-modal-match-val">Overall Match: <b>{match.score !== null ? `${match.score}%` : "Profile Needed"}</b></span>
             {match.label && <span className={`cmd-match-pill cmd-match-pill--${match.tone}`}>{match.label}</span>}
           </div>
           <p className="cmd-modal-match-desc">{match.whyYouMatch}</p>
@@ -299,7 +332,9 @@ function JobDetailModal({ job, user, application, onClose, onSaveApplication }) 
 
           {/* APPLICATION PIPELINE STATUS TRACKER */}
           <div className="cmd-pipeline-box">
-            <div className="cmd-section-title">Application Pipeline Status</div>
+            <div className="cmd-section-title">
+              Application Pipeline Status {saving && <span className="cmd-saving-pill">Syncing...</span>}
+            </div>
             <div className="cmd-pipeline-steps">
               {["Saved", "Applied", "Assessment", "Interview", "Selected"].map((st) => (
                 <button
@@ -312,6 +347,19 @@ function JobDetailModal({ job, user, application, onClose, onSaveApplication }) 
                 </button>
               ))}
             </div>
+          </div>
+
+          {/* APPLICATION NOTES */}
+          <div className="cmd-notes-section">
+            <div className="cmd-section-title">Application Notes & Updates</div>
+            <textarea
+              className="cmd-notes-input"
+              rows={2}
+              placeholder="e.g. Applied through referral, scheduled assessment round on Friday..."
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              onBlur={handleNotesBlur}
+            />
           </div>
         </div>
 
@@ -329,12 +377,34 @@ function JobDetailModal({ job, user, application, onClose, onSaveApplication }) 
   );
 }
 
-export default function Jobs() {
+function JobsContent({ user }) {
+  const [jobsList, setJobsList] = useState(JOBS);
   const [query, setQuery] = useState("");
   const [type, setType] = useState("All");
   const [workMode, setWorkMode] = useState("All");
   const [selectedJob, setSelectedJob] = useState(null);
-  const [applications, setApplications] = useState(getStoredApplications);
+  const [applications, setApplications] = useState(() => {
+    if (user?.applications?.length) return user.applications;
+    return getStoredApplications();
+  });
+
+  useEffect(() => {
+    getJobs()
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setJobsList(data);
+        }
+      })
+      .catch(() => {
+        // Fallback to local JOBS list if server is offline
+      });
+  }, []);
+
+  useEffect(() => {
+    if (user?.applications?.length) {
+      setApplications(user.applications);
+    }
+  }, [user]);
 
   const applicationMap = useMemo(() => {
     const map = {};
@@ -344,13 +414,13 @@ export default function Jobs() {
 
   const filteredJobs = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return JOBS.filter((job) => {
+    return jobsList.filter((job) => {
       const matchesType = type === "All" || job.type === type;
       const matchesMode = workMode === "All" || job.workMode === workMode;
-      const haystack = [job.company, job.role, job.location, job.packageLpa, ...job.skills].join(" ").toLowerCase();
+      const haystack = [job.company, job.role, job.location, job.packageLpa, ...(job.skills || [])].join(" ").toLowerCase();
       return matchesType && matchesMode && (!needle || haystack.includes(needle));
     });
-  }, [query, type, workMode]);
+  }, [jobsList, query, type, workMode]);
 
   const saveApplication = (appData) => {
     const next = [appData, ...applications.filter((a) => a.jobId !== appData.jobId)];
@@ -359,9 +429,7 @@ export default function Jobs() {
   };
 
   return (
-    <DashboardLayout>
-      {(user) => (
-        <div className="cmd-jobs-page">
+    <div className="cmd-jobs-page">
           <div className="cmd-jobs-header">
             <div>
               <span className="cmd-profile-eyebrow">Real Job Engine</span>
@@ -370,7 +438,7 @@ export default function Jobs() {
             </div>
             <div className="cmd-jobs-stats">
               <div className="cmd-stat-box">
-                <span className="cmd-stat-val">{JOBS.length}</span>
+                <span className="cmd-stat-val">{jobsList.length}</span>
                 <span className="cmd-stat-lbl">Openings</span>
               </div>
               <div className="cmd-stat-box">
@@ -408,7 +476,7 @@ export default function Jobs() {
 
             <div className="cmd-filter-group">
               <span>Mode:</span>
-              {["All", "Hybrid", "On-site"].map((m) => (
+              {["All", "Hybrid", "On-site", "Remote"].map((m) => (
                 <button
                   key={m}
                   type="button"
@@ -474,8 +542,15 @@ export default function Jobs() {
               onSaveApplication={saveApplication}
             />
           )}
-        </div>
-      )}
+    </div>
+  );
+}
+
+export default function Jobs() {
+  return (
+    <DashboardLayout>
+      {(user) => <JobsContent user={user} />}
     </DashboardLayout>
   );
 }
+

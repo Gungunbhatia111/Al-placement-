@@ -146,25 +146,40 @@ export default function Dashboard() {
             <div className="cmd-dash-grid-4">
               <div className="command-card cmd-stat-tile card-lift">
                 <span className="cmd-tile-icon">📄</span>
-                <span className="cmd-tile-val">{user?.resume?.latestAnalysis?.overallScore || "85"} / 100</span>
+                <span className="cmd-tile-val">
+                  {user?.resume?.latestAnalysis?.overallScore !== undefined
+                    ? `${user.resume.latestAnalysis.overallScore} / 100`
+                    : "Not scanned"}
+                </span>
                 <span className="cmd-tile-lbl">ATS Resume Score</span>
               </div>
 
               <div className="command-card cmd-stat-tile card-lift">
                 <span className="cmd-tile-icon">💼</span>
-                <span className="cmd-tile-val">{(user?.applications || []).length || "6"}</span>
+                <span className="cmd-tile-val">{(user?.applications || []).length}</span>
                 <span className="cmd-tile-lbl">Active Job Applications</span>
               </div>
 
               <div className="command-card cmd-stat-tile card-lift">
                 <span className="cmd-tile-icon">🔥</span>
-                <span className="cmd-tile-val">{user?.practiceStreak || "4"} Days</span>
+                <span className="cmd-tile-val">{user?.practiceStreak || 0} Days</span>
                 <span className="cmd-tile-lbl">Practice Streak</span>
               </div>
 
               <div className="command-card cmd-stat-tile card-lift">
                 <span className="cmd-tile-icon">🌐</span>
-                <span className="cmd-tile-val">{(user?.leetcode || user?.github) ? "Connected" : "2 Linked"}</span>
+                <span className="cmd-tile-val">
+                  {(() => {
+                    const linkedCount = [
+                      user?.leetcode,
+                      user?.github,
+                      user?.hackerrank,
+                      user?.codechef,
+                      user?.geeksforgeeks,
+                    ].filter(Boolean).length;
+                    return linkedCount > 0 ? `${linkedCount} Linked` : "Not linked";
+                  })()}
+                </span>
                 <span className="cmd-tile-lbl">External Coding Hub</span>
               </div>
             </div>

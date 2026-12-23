@@ -1,7 +1,7 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import * as pdfjsLib from "pdfjs-dist";
 import DashboardLayout from "../layouts/DashboardLayout.jsx";
-import { uploadResume, analyzeResumeApi } from "../api/resumes.js";
+import { uploadResume, getMyResume, analyzeResumeApi } from "../api/resumes.js";
 import { sendMessage } from "../api/chat.js";
 import "./ResumeFeedback.css";
 
@@ -74,9 +74,24 @@ export default function ResumeFeedback() {
   const [doctorPrompt, setDoctorPrompt] = useState("");
   const [doctorReply, setDoctorReply] = useState("");
   const [doctorLoading, setDoctorLoading] = useState(false);
+  const [savedHistory, setSavedHistory] = useState([]);
 
   const fileRef = useRef(null);
   const token = localStorage.getItem("token");
+
+  useEffect(() => {
+    if (!token) return;
+    getMyResume(token)
+      .then((res) => {
+        if (res?.extractedText && !resumeText) {
+          setResumeText(res.extractedText);
+        }
+        if (Array.isArray(res?.history)) {
+          setSavedHistory([...res.history].reverse());
+        }
+      })
+      .catch(() => {});
+  }, [token]);
 
   const handleAnalyze = useCallback(async () => {
     setInvalidErrorMessage("");
@@ -305,6 +320,50 @@ export default function ResumeFeedback() {
                 </button>
               </div>
             </div>
+
+            {savedHistory.length > 0 && (
+              <div className="ats-input-card" style={{ marginTop: "1.25rem" }}>
+                <h3 style={{ marginBottom: "0.75rem" }}>🕘 Past ATS Scan History ({savedHistory.length})</h3>
+                <div style={{ display: "grid", gap: "0.6rem" }}>
+                  {savedHistory.slice(0, 5).map((item, idx) => (
+                    <div
+                      key={item._id || idx}
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        padding: "0.65rem 0.9rem",
+                        borderRadius: "10px",
+                        border: "1px solid var(--border-subtle, rgba(148,163,184,0.2))",
+                      }}
+                    >
+                      <div>
+                        <strong>{item.targetRole || "General"}</strong>{" "}
+                        <span style={{ opacity: 0.75, fontSize: "0.85rem" }}>
+                          • {item.analyzedAt ? new Date(item.analyzedAt).toLocaleDateString() : ""}
+                        </span>
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                        <span><b>{item.overallScore}/100</b> ({item.status})</span>
+                        {item.analysisResult && (
+                          <button
+                            type="button"
+                            className="ats-toggle-btn"
+                            onClick={() => {
+                              setAnalysisResult(item.analysisResult);
+                              setPhase("done");
+                              setActiveTab("breakdown");
+                            }}
+                          >
+                            View Report
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
 

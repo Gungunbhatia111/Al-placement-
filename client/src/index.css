@@ -1,115 +1,198 @@
-/* Figma-Inspired Placement Cell AI Command Center - Global Design Tokens */
+/* ==========================================================================
+   AI PLACEMENT ASSISTANT — CORE DESIGN SYSTEM
+   Two Curated Themes:
+   - LIGHT MODE: Cozy Lavender
+   - DARK MODE:  Futuristic AI
+   Human & Collegiate Typography: Times New Roman / Fraunces + Plus Jakarta Sans
+   ========================================================================== */
+
+/* ── LIGHT MODE — Cozy Lavender (Default) ────────────────────────── */
 :root {
-  /* Warm Ivory / Off-White palette from Figma */
-  --bg-warm-ivory: #FDFBF7;
-  --bg-ivory-soft: #F4F8F6;
+  /* Surfaces & Backgrounds */
+  --bg-warm-ivory: #FBF9FF;
+  --bg-ivory-soft: #F4F0FC;
   --card-bg: #FFFFFF;
-  --card-bg-alt: #FAF9F5;
-  
-  /* Deep Forest Teal / Navy from Figma */
-  --text-deep-navy: #0F3D39;
-  --text-navy-dark: #0F172A;
-  --text-navy-muted: #334155;
-  --text-navy-subtle: #64748B;
-  
-  /* Primary Accent: Deep Forest Teal */
-  --accent-coral: #0F3D39;
-  --accent-teal: #0F3D39;
-  --accent-gold: #0F3D39;
-  --accent-gold-hover: #072926;
-  --accent-gold-soft: #E6F4F1;
-  --accent-gold-border: #B2DFDB;
-  
-  /* Pill Button Teal Primary */
-  --btn-teal-bg: #0F3D39;
-  --btn-teal-hover: #072926;
-  
-  /* Neutral Borders */
-  --border-beige: #E2E8F0;
-  --border-beige-dark: #CBD5E1;
-  
+  --card-bg-alt: #EEE7FF;
+  --surface-elevated: #EEE7FF;
+  --surface-hover: #F8F5FE;
+
+  /* Typography Colors */
+  --text-main: #28233A;
+  --text-secondary: #716B82;
+  --text-deep-navy: #28233A;
+  --text-navy-dark: #28233A;
+  --text-navy-muted: #716B82;
+  --text-navy-subtle: #8E87A0;
+
+  /* Accent & Theme Colors */
+  --accent-primary: #8B72D9;
+  --accent-secondary: #7056BD;
+  --accent-button: #7056BD;
+  --accent-button-hover: #5E46A7;
+  --accent-neon-blue: #0284C7;
+  --accent-lavender: #8B72D9;
+  --accent-indigo: #7056BD;
+
+  /* Accents used across pages */
+  --accent-coral: #8B72D9;
+  --accent-teal: #7056BD;
+  --accent-gold: #7056BD;
+  --accent-gold-hover: #5E46A7;
+  --accent-gold-soft: rgba(139, 114, 217, 0.12);
+  --accent-gold-border: rgba(139, 114, 217, 0.28);
+  --btn-teal-bg: #7056BD;
+  --btn-teal-hover: #5E46A7;
+
+  /* Borders */
+  --border-beige: #E6DFF2;
+  --border-beige-dark: #D4C7E8;
+  --border-glow: #8B72D9;
+
   /* Status Colors */
-  --color-success: #059669;
-  --color-success-bg: #ECFDF5;
-  --color-warning: #0F3D39;
-  --color-warning-bg: #E6F4F1;
+  --color-success: #16A34A;
+  --color-success-bg: rgba(22, 163, 74, 0.1);
+  --color-warning: #D97706;
+  --color-warning-bg: rgba(217, 119, 6, 0.1);
   --color-danger: #DC2626;
-  --color-danger-bg: #FEF2F2;
+  --color-danger-bg: rgba(220, 38, 38, 0.1);
 
-  /* Typography */
-  --font-display: "Outfit", "Fraunces", "Inter", -apple-system, serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "Fira Code", "Courier New", monospace;
+  /* Typography Stacks */
+  --font-serif: "Times New Roman", Times, "Fraunces", Georgia, serif;
+  --font-display: "Times New Roman", Times, "Fraunces", "Plus Jakarta Sans", serif;
+  --font-body: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Fira Code", monospace;
 
-  /* Elevation */
-  --shadow-sm: 0 1px 3px rgba(15, 61, 57, 0.05);
-  --shadow-md: 0 6px 16px rgba(15, 61, 57, 0.08);
-  --shadow-lg: 0 12px 28px rgba(15, 61, 57, 0.12);
+  /* Elevations & Shadows */
+  --shadow-sm: 0 2px 6px rgba(112, 86, 189, 0.06);
+  --shadow-md: 0 10px 24px rgba(112, 86, 189, 0.1);
+  --shadow-lg: 0 18px 42px rgba(112, 86, 189, 0.14);
   --radius-card: 20px;
   --radius-pill: 9999px;
+
+  /* Ambient Canvas */
+  --body-gradient:
+    radial-gradient(circle at 12% 15%, rgba(238, 231, 255, 0.8) 0%, transparent 40%),
+    radial-gradient(circle at 88% 85%, rgba(244, 240, 252, 0.9) 0%, transparent 45%),
+    #FBF9FF;
 }
 
-/* GLOBAL DARK MODE OVERRIDES */
+/* ── DARK MODE — Futuristic AI ───────────────────────────────────── */
 html.dark,
-body.dark {
-  --bg-warm-ivory: #0B1120;
-  --bg-ivory-soft: #0F172A;
-  --card-bg: #1E293B;
-  --card-bg-alt: #1E293B;
-  
-  --text-deep-navy: #F8FAFC;
-  --text-navy-dark: #F1F5F9;
-  --text-navy-muted: #E2E8F0;
-  --text-navy-subtle: #94A3B8;
-  
-  --border-beige: #334155;
-  --border-beige-dark: #475569;
-  
-  --btn-teal-bg: #38BDF8;
-  --btn-teal-hover: #0284C7;
-  
-  --accent-gold-soft: rgba(56, 189, 248, 0.15);
-  --accent-gold-border: rgba(56, 189, 248, 0.3);
-  
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.5);
+body.dark,
+[data-theme="dark"] {
+  /* Surfaces & Backgrounds */
+  --bg-warm-ivory: #0B1026;
+  --bg-ivory-soft: #151B38;
+  --card-bg: #151B38;
+  --card-bg-alt: #1C2445;
+  --surface-elevated: #1C2445;
+  --surface-hover: #222B52;
+
+  /* Typography Colors */
+  --text-main: #F5F7FF;
+  --text-secondary: #A5ADCB;
+  --text-deep-navy: #F5F7FF;
+  --text-navy-dark: #F5F7FF;
+  --text-navy-muted: #A5ADCB;
+  --text-navy-subtle: #7983A8;
+
+  /* Accent & Theme Colors */
+  --accent-primary: #00D4FF;
+  --accent-secondary: #B8A4FF;
+  --accent-button: #4D5BFF;
+  --accent-button-hover: #3D4BE8;
+  --accent-neon-blue: #00D4FF;
+  --accent-lavender: #B8A4FF;
+  --accent-indigo: #4D5BFF;
+
+  /* Accents used across pages */
+  --accent-coral: #00D4FF;
+  --accent-teal: #00D4FF;
+  --accent-gold: #4D5BFF;
+  --accent-gold-hover: #3D4BE8;
+  --accent-gold-soft: rgba(0, 212, 255, 0.12);
+  --accent-gold-border: rgba(77, 91, 255, 0.5);
+  --btn-teal-bg: #4D5BFF;
+  --btn-teal-hover: #3D4BE8;
+
+  /* Borders */
+  --border-beige: rgba(77, 91, 255, 0.22);
+  --border-beige-dark: rgba(77, 91, 255, 0.45);
+  --border-glow: #00D4FF;
+
+  /* Status Colors */
+  --color-success: #6EF5C3;
+  --color-success-bg: rgba(110, 245, 195, 0.14);
+  --color-warning: #00D4FF;
+  --color-warning-bg: rgba(0, 212, 255, 0.14);
+  --color-danger: #FF6B8A;
+  --color-danger-bg: rgba(255, 107, 138, 0.14);
+
+  /* Elevations & Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.65);
+
+  /* Ambient Canvas */
+  --body-gradient:
+    radial-gradient(circle at 10% 12%, rgba(0, 212, 255, 0.12) 0%, transparent 35%),
+    radial-gradient(circle at 90% 88%, rgba(184, 164, 255, 0.1) 0%, transparent 35%),
+    #0B1026;
 }
 
+/* ── Base Reset & Geometry ───────────────────────────────────────── */
 * {
   box-sizing: border-box;
 }
 
 html, body, #root {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   padding: 0;
 }
 
 body {
-  background-color: var(--bg-warm-ivory);
-  color: var(--text-navy-muted);
+  background: var(--body-gradient);
+  color: var(--text-main);
   font-family: var(--font-body);
-  line-height: 1.5;
+  line-height: 1.6;
+  font-size: 15px;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
 }
 
+/* ── Typography & Headings ──────────────────────────────────────── */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   color: var(--text-deep-navy);
   margin: 0;
   font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+/* Specific editorial serif moments for human touch */
+.editorial-title,
+.hero-headline,
+.quote-text,
+.brand-serif {
+  font-family: var(--font-serif);
+}
+
+p {
+  margin: 0;
+  color: var(--text-secondary);
 }
 
 a {
-  color: var(--text-deep-navy);
+  color: inherit;
   text-decoration: none;
-  transition: color 0.15s ease;
+  transition: color 0.18s ease;
 }
 
 a:hover {
-  color: var(--btn-teal-hover);
+  color: var(--accent-primary);
 }
 
 button {
@@ -117,78 +200,94 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+  color: inherit;
 }
 
-/* Figma Pill Button Classes */
+input, textarea, select {
+  font-family: var(--font-body);
+  color: var(--text-main);
+}
+
+/* ── Shared Component Design Tokens ──────────────────────────────── */
 .btn-pill-teal {
-  background-color: var(--btn-teal-bg);
+  background: linear-gradient(135deg, var(--accent-button) 0%, var(--accent-primary) 100%);
   color: #FFFFFF !important;
-  padding: 0.75rem 1.6rem;
+  padding: 0.72rem 1.6rem;
   border-radius: var(--radius-pill);
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(15, 61, 57, 0.2);
+  justify-content: center;
+  gap: 0.55rem;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(112, 86, 189, 0.25);
+  border: none;
 }
 
 body.dark .btn-pill-teal {
-  color: #0F172A !important;
-  font-weight: 700;
+  background: linear-gradient(135deg, #4D5BFF 0%, #00D4FF 100%);
+  color: #0B1026 !important;
+  font-weight: 800;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.32);
 }
 
 .btn-pill-teal:hover {
-  background-color: var(--btn-teal-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(15, 61, 57, 0.3);
+  transform: translateY(-1.5px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 24px rgba(112, 86, 189, 0.35);
+}
+
+body.dark .btn-pill-teal:hover {
+  box-shadow: 0 0 28px rgba(0, 212, 255, 0.45);
 }
 
 .btn-pill-outline {
-  background-color: transparent;
-  color: var(--text-deep-navy) !important;
-  border: 1.5px solid var(--text-deep-navy);
-  padding: 0.75rem 1.6rem;
+  background: transparent;
+  color: var(--text-main) !important;
+  border: 1.5px solid var(--border-beige-dark);
+  padding: 0.72rem 1.6rem;
   border-radius: var(--radius-pill);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.55rem;
   transition: all 0.2s ease;
 }
 
 .btn-pill-outline:hover {
-  background-color: var(--text-deep-navy);
-  color: #FFFFFF !important;
-  transform: translateY(-1px);
+  border-color: var(--accent-primary);
+  background: var(--surface-hover);
+  transform: translateY(-1.5px);
+  box-shadow: var(--shadow-sm);
 }
 
 body.dark .btn-pill-outline:hover {
-  color: #0F172A !important;
+  background: rgba(0, 212, 255, 0.08);
+  border-color: #00D4FF;
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.2);
 }
 
-/* Micro-Interaction: Hover Card Lift */
+/* Micro-Interaction: Card Hover Lift */
 .card-lift {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
 }
 
 .card-lift:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-md);
+  border-color: var(--border-beige-dark);
 }
 
 /* Skeleton Loading Animation */
 .skeleton-pulse {
-  background: linear-gradient(90deg, #F4F8F6 25%, #E2E8F0 50%, #F4F8F6 75%);
+  background: linear-gradient(90deg, var(--bg-ivory-soft) 25%, var(--card-bg-alt) 50%, var(--bg-ivory-soft) 75%);
   background-size: 200% 100%;
   animation: skeletonLoading 1.5s infinite ease-in-out;
   border-radius: 8px;
-}
-
-body.dark .skeleton-pulse {
-  background: linear-gradient(90deg, #1E293B 25%, #334155 50%, #1E293B 75%);
 }
 
 @keyframes skeletonLoading {
@@ -196,10 +295,10 @@ body.dark .skeleton-pulse {
   100% { background-position: -200% 0; }
 }
 
-/* Custom Scrollbar */
+/* ── Custom Scrollbar ────────────────────────────────────────────── */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -207,20 +306,57 @@ body.dark .skeleton-pulse {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: var(--border-beige-dark);
   border-radius: 9999px;
 }
 
-body.dark ::-webkit-scrollbar-thumb {
-  background: #475569;
-}
-
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-deep-navy);
+  background: var(--accent-primary);
 }
 
-/* Focus State */
+/* ── Focus States ────────────────────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid var(--btn-teal-bg);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--accent-gold-soft);
+}
+
+/* ── Universal Badge / Chip / Banner Styles ──────────────────────── */
+.command-profile-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  background: var(--card-bg-alt);
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-beige);
+  margin-bottom: 0.6rem;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-beige);
+  background: var(--card-bg);
+  color: var(--text-main);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.06);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
+  color: var(--accent-primary);
 }

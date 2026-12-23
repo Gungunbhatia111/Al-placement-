@@ -16,9 +16,37 @@ const userSchema = new mongoose.Schema(
     },
     password: {
       type: String,
-      required: [true, "Password is required"],
+      required: [
+        function () {
+          return !this.githubId && !this.googleId;
+        },
+        "Password is required",
+      ],
       minlength: 6,
       select: false, // never return password by default in queries
+    },
+    githubId: {
+      type: String,
+      unique: true,
+      sparse: true,
+    },
+    githubUsername: {
+      type: String,
+      trim: true,
+    },
+    googleId: {
+      type: String,
+      unique: true,
+      sparse: true,
+    },
+    authProvider: {
+      type: String,
+      enum: ["local", "github", "google"],
+      default: "local",
+    },
+    avatarUrl: {
+      type: String,
+      trim: true,
     },
     college: {
       type: String,
@@ -105,13 +133,14 @@ const userSchema = new mongoose.Schema(
         jobId: String,
         company: String,
         role: String,
+        packageLpa: String,
         status: {
           type: String,
           enum: ["Saved", "Applied", "Assessment", "Interview", "Selected", "Rejected"],
           default: "Saved",
         },
         notes: String,
-        deadline: Date,
+        deadline: String,
         interviewDate: Date,
         savedAt: { type: Date, default: Date.now },
       },
@@ -137,7 +166,32 @@ const userSchema = new mongoose.Schema(
     ],
     practiceStreak: {
       type: Number,
-      default: 1,
+      default: 0,
+    },
+    role: {
+      type: String,
+      enum: ["student", "admin"],
+      default: "student",
+    },
+    settings: {
+      fontSize: { type: String, default: "normal" },
+      reducedMotion: { type: Boolean, default: false },
+      newJobs: { type: Boolean, default: true },
+      interviewReminders: { type: Boolean, default: true },
+      resumeTips: { type: Boolean, default: true },
+      weeklyDigest: { type: Boolean, default: false },
+      profileVisible: { type: Boolean, default: true },
+      showLocation: { type: Boolean, default: true },
+      showPackagePreference: { type: Boolean, default: false },
+      shareDataUsage: { type: Boolean, default: true },
+    },
+    resetPasswordToken: {
+      type: String,
+      select: false,
+    },
+    resetPasswordExpires: {
+      type: Date,
+      select: false,
     },
     resume: {
       type: mongoose.Schema.Types.ObjectId,

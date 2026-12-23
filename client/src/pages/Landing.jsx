@@ -11,7 +11,7 @@ const STAT_CARDS = [
     val: "+42%",
     sub: "Top 5%",
     icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
         <polyline points="17 6 23 6 23 12" />
       </svg>
@@ -22,7 +22,7 @@ const STAT_CARDS = [
     val: "142",
     sub: "Active Drive",
     icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F3D39" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
       </svg>
@@ -33,7 +33,7 @@ const STAT_CARDS = [
     val: "A+",
     sub: "Optimized",
     icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F3D39" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
         <polyline points="14 2 14 8 20 8" />
         <line x1="16" y1="13" x2="8" y2="13" />
@@ -46,7 +46,7 @@ const STAT_CARDS = [
     val: "28.4k",
     sub: "Completed",
     icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F3D39" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
       </svg>
     ),
@@ -58,7 +58,7 @@ const CORE_ENGINE_CARDS = [
     title: "Deterministic Matching",
     desc: "No general keyword scrapers. Our neural rankers evaluate candidate evidence structures natively against corporate scorecards for guaranteed fit.",
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F3D39" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10" />
         <line x1="22" y1="12" x2="18" y2="12" />
         <line x1="6" y1="12" x2="2" y2="12" />
@@ -71,7 +71,7 @@ const CORE_ENGINE_CARDS = [
     title: "17+ Topic Question Bank",
     desc: "Comprehensive conceptual banks spanning DSA, System Design, SQL, and specific tech stack domains with real-time feedback compiling metrics.",
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F3D39" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <ellipse cx="12" cy="5" rx="9" ry="3" />
         <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
         <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
@@ -82,7 +82,7 @@ const CORE_ENGINE_CARDS = [
     title: "Real-Time Pipeline Tracking",
     desc: "Instantly monitor which resume version is shortlisted, where you stand in external rounds, and optimize your strategy relative to peer benchmarks.",
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F3D39" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <line x1="18" y1="20" x2="18" y2="10" />
         <line x1="12" y1="20" x2="12" y2="4" />
         <line x1="6" y1="20" x2="6" y2="14" />
@@ -93,7 +93,7 @@ const CORE_ENGINE_CARDS = [
     title: "External Practice Hub",
     desc: "Natively pulls practice data metrics from LeetCode, HackerRank, and GitHub commits to automatically build a singular profile that gets noticed.",
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F3D39" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10" />
         <line x1="2" y1="12" x2="22" y2="12" />
         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
@@ -108,7 +108,7 @@ const PROCESS_STEPS = [
     title: "Deploy Profile",
     desc: "Connect external dev hubs and upload your current resume. Our recursive builder extracts and styles core achievements cleanly.",
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F3D39" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
         <polyline points="17 8 12 3 7 8" />
         <line x1="12" y1="3" x2="12" y2="15" />
@@ -120,7 +120,7 @@ const PROCESS_STEPS = [
     title: "Simulate & Refine",
     desc: "Complete adaptive topic tests. Let our voice & code analysis tools evaluate mock execution before the real interview.",
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F3D39" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="4" y="4" width="16" height="16" rx="2" ry="2" />
         <rect x="9" y="9" width="6" height="6" />
         <line x1="9" y1="1" x2="9" y2="4" />
@@ -139,7 +139,7 @@ const PROCESS_STEPS = [
     title: "Secure the Offer",
     desc: "Direct pathways automatically shared with partnering talent networks. Let companies bid for your validated skills.",
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F3D39" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="8" r="7" />
         <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
       </svg>

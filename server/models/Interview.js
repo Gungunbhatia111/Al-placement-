@@ -17,14 +17,23 @@ const interviewSchema = new mongoose.Schema(
       required: true,
     },
     company: {
-      type: String, // e.g. Google, Amazon, TCS
-      required: true,
+      type: String,
+      default: "Resume-Based Interview",
     },
     difficulty: {
       type: String,
       enum: ["easy", "medium", "hard"],
       default: "medium",
     },
+    detectedField: {
+      type: String,
+      default: "",
+    },
+    detectedSkills: [
+      {
+        type: String,
+      },
+    ],
     status: {
       type: String,
       enum: ["in-progress", "completed"],

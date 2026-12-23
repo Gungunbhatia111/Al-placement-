@@ -1,10 +1,15 @@
-/* Figma-Inspired Landing Page Layout & CSS */
+/* ==========================================================================
+   AI PLACEMENT ASSISTANT — LANDING PAGE
+   Cozy Lavender Light + Futuristic AI Dark Themes
+   Human, Collegiate Typography: Times New Roman / Fraunces + Plus Jakarta Sans
+   ========================================================================== */
 
 .figma-landing-page {
   min-height: 100vh;
-  background-color: var(--bg-warm-ivory);
-  color: var(--text-navy-muted);
+  background: var(--body-gradient);
+  color: var(--text-main);
   font-family: var(--font-body);
+  transition: all 0.25s ease;
 }
 
 .figma-landing-main {
@@ -16,60 +21,66 @@
   gap: 4.5rem;
 }
 
-/* HERO SECTION (FIGMA IMAGE 2) */
+/* ── HERO SECTION ────────────────────────────────────────────────────── */
 .figma-hero-section {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 3rem;
+  gap: 3.5rem;
   align-items: center;
   margin-top: 1rem;
+  padding: 2.5rem 0.5rem 0.5rem;
+  position: relative;
 }
 
 .figma-hero-left {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  position: relative;
+  z-index: 1;
 }
 
 .figma-intel-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
-  background: var(--bg-ivory-soft);
+  padding: 0.35rem 0.95rem;
+  background: var(--card-bg-alt);
   border: 1px solid var(--border-beige);
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  color: var(--text-navy-subtle);
+  color: var(--accent-primary);
   letter-spacing: 0.06em;
   margin-bottom: 1.25rem;
 }
 
 .figma-intel-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background-color: var(--btn-teal-bg);
+  background: var(--accent-primary);
+  box-shadow: 0 0 10px var(--accent-primary);
 }
 
 .figma-hero-title {
-  font-family: var(--font-display);
-  font-size: 3.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 4.4vw, 4.6rem);
   font-weight: 800;
   color: var(--text-deep-navy);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  margin-bottom: 1.25rem;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.3rem;
+  max-width: 650px;
 }
 
 .figma-word-fly {
   display: inline-block;
   opacity: 0;
-  transform: translateY(36px) scale(0.92);
-  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  transform: translateY(20px) scale(0.97);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-right: 0.22em;
 }
 
 .figma-word-fly.is-animating {
@@ -77,22 +88,10 @@
   transform: translateY(0) scale(1);
 }
 
-/* SCROLL REVEAL ON VIEWPORT ENTRY */
-.figma-reveal-scroll {
-  opacity: 0;
-  transform: translateY(48px);
-  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.figma-reveal-scroll.figma-reveal-active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .figma-hero-subtitle {
-  font-size: 1.08rem;
-  color: var(--text-navy-subtle);
-  line-height: 1.6;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
   margin-bottom: 2.25rem;
   max-width: 580px;
 }
@@ -100,20 +99,28 @@
 .figma-hero-actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.1rem;
   flex-wrap: wrap;
 }
 
-/* LIVE CANDIDATE INTELLIGENCE CARD (RIGHT SIDE OF FIGMA HERO) */
+/* ── LIVE CANDIDATE INTELLIGENCE CARD (RIGHT HERO) ───────────────────── */
 .figma-intel-card {
-  background: #FFFFFF;
+  background: var(--card-bg);
   border: 1px solid var(--border-beige);
   border-radius: 24px;
-  padding: 2rem;
-  box-shadow: var(--shadow-md);
+  padding: 2.2rem;
+  box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+  transition: all 0.25s ease;
+}
+
+body.dark .figma-intel-card {
+  border-color: rgba(77, 91, 255, 0.28);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
 }
 
 .figma-intel-card__header {
@@ -125,19 +132,19 @@
 .figma-intel-card__title-row {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .figma-intel-card__dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: var(--btn-teal-bg);
+  background: var(--color-success);
 }
 
 .figma-intel-card__title {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 800;
   color: var(--text-deep-navy);
   letter-spacing: 0.06em;
@@ -146,7 +153,7 @@
 .figma-intel-card__id {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--text-navy-subtle);
+  color: var(--text-secondary);
 }
 
 .figma-intel-card__ring-box {
@@ -159,8 +166,8 @@
 
 .figma-intel-ring {
   position: relative;
-  width: 84px;
-  height: 84px;
+  width: 88px;
+  height: 88px;
   flex-shrink: 0;
 }
 
@@ -172,14 +179,14 @@
 
 .figma-ring-bg {
   fill: none;
-  stroke: var(--bg-ivory-soft);
-  stroke-width: 3.8;
+  stroke: var(--card-bg-alt);
+  stroke-width: 4;
 }
 
 .figma-ring-fill {
   fill: none;
-  stroke: var(--btn-teal-bg);
-  stroke-width: 3.8;
+  stroke: var(--accent-primary);
+  stroke-width: 4;
   stroke-linecap: round;
   transition: stroke-dasharray 0.05s linear;
 }
@@ -189,57 +196,70 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 900;
   color: var(--text-deep-navy);
+  font-family: var(--font-display);
 }
 
 .figma-intel-ring__info h3 {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   color: var(--text-deep-navy);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
 }
 
 .figma-intel-ring__info p {
-  font-size: 0.82rem;
-  color: var(--text-navy-subtle);
-  line-height: 1.4;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
 }
 
 .figma-intel-card__metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 .figma-intel-metric {
   display: flex;
   flex-direction: column;
+  background: var(--card-bg-alt);
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-beige);
 }
 
 .figma-intel-metric__label {
   font-size: 0.72rem;
-  color: var(--text-navy-subtle);
-  font-weight: 600;
-  margin-bottom: 0.2rem;
+  color: var(--text-secondary);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
 }
 
 .figma-intel-metric__val {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 800;
   color: var(--text-deep-navy);
+  font-family: var(--font-display);
 }
 
 .figma-intel-metric__val--coral {
-  color: var(--text-deep-navy);
+  color: var(--accent-primary);
 }
 
-/* 4 STAT CARDS SECTION (FIGMA IMAGE 3) */
+/* ── 4 STAT CARDS SECTION ────────────────────────────────────────────── */
 .figma-stats-section {
-  background: var(--bg-ivory-soft);
+  background: var(--card-bg-alt);
   border: 1px solid var(--border-beige);
   border-radius: 24px;
   padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+body.dark .figma-stats-section {
+  border-color: rgba(77, 91, 255, 0.22);
 }
 
 .figma-stats-grid {
@@ -249,14 +269,26 @@
 }
 
 .figma-stat-card {
-  background: #FFFFFF;
+  background: var(--card-bg);
   border: 1px solid var(--border-beige);
-  border-radius: 16px;
-  padding: 1.25rem 1.5rem;
+  border-radius: 18px;
+  padding: 1.3rem 1.5rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+body.dark .figma-stat-card {
+  border-color: rgba(77, 91, 255, 0.2);
+}
+
+.figma-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
 }
 
 .figma-stat-card__top {
@@ -266,44 +298,48 @@
 }
 
 .figma-stat-card__label {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-navy-subtle);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-secondary);
 }
 
 .figma-stat-card__icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--bg-ivory-soft);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--accent-primary);
 }
 
 .figma-stat-card__bottom {
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
 .figma-stat-card__val {
-  font-size: 1.75rem;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: 1.95rem;
+  font-weight: 800;
   color: var(--text-deep-navy);
   line-height: 1;
 }
 
 .figma-stat-card__sub {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--color-success);
+  font-family: var(--font-mono);
 }
 
-/* CORE ENGINE SECTION (FIGMA IMAGE 4) */
+/* ── CORE ENGINE CARDS SECTION ───────────────────────────────────────── */
 .figma-section-head {
   text-align: center;
-  max-width: 680px;
+  max-width: 720px;
   margin: 0 auto 2.5rem auto;
 }
 
@@ -311,13 +347,14 @@
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--text-deep-navy);
+  color: var(--accent-primary);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .figma-section-title {
-  font-size: 2.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
   font-weight: 800;
   color: var(--text-deep-navy);
   margin-top: 0.5rem;
@@ -331,19 +368,33 @@
 }
 
 .figma-core-card {
-  background: #FFFFFF;
+  background: var(--card-bg);
   border: 1px solid var(--border-beige);
   border-radius: 20px;
-  padding: 1.75rem;
+  padding: 1.85rem;
   display: flex;
   flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.22s ease;
+}
+
+body.dark .figma-core-card {
+  border-color: rgba(77, 91, 255, 0.22);
+}
+
+.figma-core-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
 }
 
 .figma-core-card__icon-box {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: var(--bg-ivory-soft);
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
+  color: var(--accent-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -351,23 +402,29 @@
 }
 
 .figma-core-card__title {
-  font-size: 1.2rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
   color: var(--text-deep-navy);
   margin-bottom: 0.65rem;
 }
 
 .figma-core-card__desc {
-  font-size: 0.88rem;
-  color: var(--text-navy-subtle);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
-/* PROCESS SECTION (FIGMA IMAGE 5) */
+/* ── 3-STEP PROCESS SECTION ──────────────────────────────────────────── */
 .figma-section--alt {
-  background: var(--bg-ivory-soft);
+  background: var(--card-bg-alt);
   border: 1px solid var(--border-beige);
-  border-radius: 24px;
-  padding: 3rem 2rem;
+  border-radius: 26px;
+  padding: 3rem 2.2rem;
+}
+
+body.dark .figma-section--alt {
+  border-color: rgba(77, 91, 255, 0.22);
 }
 
 .figma-process-grid {
@@ -377,12 +434,24 @@
 }
 
 .figma-process-card {
-  background: #FFFFFF;
+  background: var(--card-bg);
   border: 1px solid var(--border-beige);
   border-radius: 20px;
-  padding: 2rem;
+  padding: 2.1rem;
   display: flex;
   flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.22s ease;
+}
+
+body.dark .figma-process-card {
+  border-color: rgba(77, 91, 255, 0.2);
+}
+
+.figma-process-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
 }
 
 .figma-process-card__top {
@@ -393,36 +462,41 @@
 }
 
 .figma-process-card__step {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 900;
-  color: rgba(15, 61, 57, 0.25);
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+  opacity: 0.55;
   line-height: 1;
 }
 
 .figma-process-card__icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--bg-ivory-soft);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
+  color: var(--accent-primary);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .figma-process-card__title {
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
   color: var(--text-deep-navy);
   margin-bottom: 0.65rem;
 }
 
 .figma-process-card__desc {
-  font-size: 0.88rem;
-  color: var(--text-navy-subtle);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
-/* LAUNCHPAD WIDGETS */
+/* ── LAUNCHPAD WIDGETS ───────────────────────────────────────────────── */
 .figma-launch-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -430,23 +504,33 @@
 }
 
 .figma-launch-card {
-  background: #FFFFFF;
+  background: var(--card-bg);
   border: 1px solid var(--border-beige);
-  border-radius: 20px;
-  padding: 1.75rem;
+  border-radius: 22px;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+body.dark .figma-launch-card {
+  border-color: rgba(77, 91, 255, 0.22);
 }
 
 .figma-launch-qtitle {
-  font-size: 0.9rem;
-  color: var(--text-deep-navy);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .figma-launch-qtext {
-  font-size: 1.05rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--text-deep-navy);
   line-height: 1.5;
@@ -455,53 +539,83 @@
 .figma-hub-quick-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
+  gap: 0.85rem;
   margin-top: 0.5rem;
 }
 
 .figma-hub-btn {
-  background: var(--bg-ivory-soft);
+  background: var(--card-bg-alt);
   border: 1px solid var(--border-beige);
-  padding: 0.75rem;
-  border-radius: 10px;
-  font-size: 0.88rem;
+  padding: 0.85rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: var(--text-deep-navy);
+  color: var(--text-main);
   text-align: center;
-  transition: all 0.15s ease;
+  transition: all 0.18s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
 }
 
 .figma-hub-btn:hover {
-  background: #FFFFFF;
-  border-color: var(--btn-teal-bg);
-  transform: translateY(-1px);
+  background: var(--surface-hover);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-1.5px);
+  box-shadow: var(--shadow-sm);
 }
 
-/* FOOTER */
+/* ── FOOTER ──────────────────────────────────────────────────────────── */
 .figma-footer {
   border-top: 1px solid var(--border-beige);
-  padding: 2.5rem 1.5rem;
+  padding: 3rem 1.5rem;
   text-align: center;
-  background: var(--bg-warm-ivory);
+  background: var(--card-bg);
+  transition: all 0.25s ease;
+}
+
+body.dark .figma-footer {
+  border-top-color: rgba(77, 91, 255, 0.2);
 }
 
 .figma-footer__content strong {
   display: block;
-  font-size: 1.05rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
   color: var(--text-deep-navy);
 }
 
 .figma-footer__content p {
-  font-size: 0.85rem;
-  color: var(--text-navy-subtle);
-  margin-top: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 0.4rem;
 }
 
-@media (max-width: 900px) {
+/* ── RESPONSIVENESS ──────────────────────────────────────────────────── */
+@media (max-width: 950px) {
   .figma-hero-section {
     grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
   .figma-launch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .figma-hero-title {
+    font-size: 2.3rem;
+  }
+  .figma-section--alt {
+    padding: 2rem 1.2rem;
+  }
+  .figma-intel-card {
+    padding: 1.5rem;
+  }
+  .figma-intel-card__metrics {
     grid-template-columns: 1fr;
   }
 }

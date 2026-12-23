@@ -1,33 +1,38 @@
 const Interview = require("../models/Interview");
 const Resume = require("../models/Resume");
 const Feedback = require("../models/Feedback");
-const { generateQuestions, analyzeInterview } = require("../services/aiService");
+const User = require("../models/User");
+const { generateQuestions, analyzeInterview, detectResumeExpertise } = require("../services/aiService");
 
 // @route  POST /api/interviews  (protected)
-// body: { company, difficulty }
+// body: { company?, difficulty }
 const createInterview = async (req, res, next) => {
   try {
     const { company, difficulty } = req.body;
-    if (!company) {
-      return res.status(400).json({ message: "Company is required" });
-    }
+    const sessionLabel = (company || "").trim() || "Resume-Based Interview";
 
     const resume = await Resume.findOne({ user: req.user._id }).sort({ createdAt: -1 });
     if (!resume) {
       return res.status(400).json({ message: "Upload a resume before starting an interview" });
     }
 
+    const expertise = detectResumeExpertise(resume.extractedText || "");
+
     const generatedQuestions = await generateQuestions({
       resumeText: resume.extractedText,
-      company,
+      company: sessionLabel,
       difficulty: difficulty || "medium",
       count: 5,
+      detectedField: expertise.field,
+      detectedSkills: expertise.skills,
     });
 
     const interview = await Interview.create({
       user: req.user._id,
-      company,
+      company: sessionLabel,
       difficulty: difficulty || "medium",
+      detectedField: expertise.field,
+      detectedSkills: expertise.skills,
       questions: generatedQuestions.map((q, i) => ({
         questionText: q,
         order: i,
@@ -115,6 +120,41 @@ const generateFeedback = async (req, res, next) => {
 
     interview.feedback = feedback._id;
     await interview.save();
+
+    const answeredQuestions = interview.questions.filter(
+      (q) => (q.userAnswer || "").trim().length > 0
+    ).length;
+    const overallScore = aiResult.scores?.overall ?? 0;
+
+    const userDoc = await User.findById(req.user._id);
+    if (userDoc) {
+      userDoc.interviewHistory = userDoc.interviewHistory || [];
+      userDoc.interviewHistory.push({
+        date: new Date(),
+        jobTitle: `${interview.difficulty} Mock`,
+        company: interview.company,
+        totalQuestions: interview.questions.length,
+        answeredQuestions,
+        score: overallScore,
+        weakTopics: overallScore < 6 ? [interview.company] : [],
+      });
+
+      userDoc.practiceStreak = (userDoc.practiceStreak || 0) + 1;
+
+      if (overallScore < 6) {
+        userDoc.weakAreas = userDoc.weakAreas || [];
+        const topicName = `${interview.company} (${interview.difficulty})`;
+        const existingWeak = userDoc.weakAreas.find((w) => w.topic === topicName);
+        if (existingWeak) {
+          existingWeak.count += 1;
+          existingWeak.lastAttempted = new Date();
+        } else {
+          userDoc.weakAreas.push({ topic: topicName, count: 1, lastAttempted: new Date() });
+        }
+      }
+
+      await userDoc.save();
+    }
 
     res.status(201).json(feedback);
   } catch (error) {

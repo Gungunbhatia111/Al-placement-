@@ -1,9 +1,12 @@
-/* Command Center Settings & Preferences Styling */
+/* ==========================================================================
+   AI PLACEMENT ASSISTANT — SETTINGS & PREFERENCES
+   Dual-Theme Support (Cozy Lavender Light + Futuristic AI Dark)
+   ========================================================================== */
 
 .cmd-settings-page {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.8rem;
 }
 
 .cmd-settings-header {
@@ -14,11 +17,11 @@
 
 .cmd-toast-banner {
   background: var(--color-success-bg);
-  border: 1px solid rgba(5, 150, 105, 0.3);
+  border: 1px solid var(--color-success);
   color: var(--color-success);
   padding: 0.85rem 1.25rem;
-  border-radius: 12px;
-  font-size: 0.9rem;
+  border-radius: 14px;
+  font-size: 0.92rem;
   font-weight: 700;
   animation: slideInDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -31,7 +34,7 @@
 .cmd-settings-card {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.4rem;
 }
 
 .cmd-card-title-row {
@@ -41,162 +44,178 @@
 }
 
 .cmd-section-icon {
-  font-size: 1.75rem;
+  font-size: 1.8rem;
 }
 
 .cmd-card-sub {
-  font-size: 0.88rem;
-  color: var(--text-navy-subtle);
-  margin-top: 0.15rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
 }
 
-/* 3-OPTION THEME SWITCHER GRID */
+/* ── 3-OPTION THEME SWITCHER GRID ─────────────────────────────────────── */
 .cmd-theme-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
   margin-top: 0.5rem;
 }
 
 .cmd-theme-option {
-  background: var(--bg-ivory-soft);
+  background: var(--card-bg-alt);
   border: 2px solid var(--border-beige);
-  border-radius: 16px;
-  padding: 1.25rem 1rem;
+  border-radius: 18px;
+  padding: 1.5rem 1.2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   cursor: pointer;
   transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
 }
 
 .cmd-theme-option:hover {
-  border-color: var(--btn-teal-bg);
+  border-color: var(--accent-primary);
   transform: translateY(-2px);
+  background: var(--surface-hover);
 }
 
 .cmd-theme-option--active {
-  background: var(--card-bg);
-  border-color: var(--btn-teal-bg) !important;
-  box-shadow: 0 4px 14px rgba(15, 61, 57, 0.12);
+  background: var(--card-bg) !important;
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 3px var(--accent-gold-soft), var(--shadow-md) !important;
 }
 
 body.dark .cmd-theme-option--active {
-  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.2);
+  border-color: #00D4FF !important;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.28) !important;
 }
 
 .cmd-theme-icon {
-  font-size: 1.75rem;
-  margin-bottom: 0.5rem;
+  font-size: 2.2rem;
+  margin-bottom: 0.6rem;
 }
 
 .cmd-theme-option strong {
-  font-size: 0.95rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
   color: var(--text-deep-navy);
 }
 
 .cmd-theme-desc {
-  font-size: 0.78rem;
-  color: var(--text-navy-subtle);
-  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+  line-height: 1.4;
 }
 
-.cmd-settings-divider {
-  height: 1px;
-  background: var(--border-beige);
-  margin: 0.5rem 0;
-}
-
-/* VISIBLE iOS TOGGLE SWITCHES */
-.cmd-settings-group {
+/* ── PASSWORD FORM ───────────────────────────────────────────────────── */
+.cmd-settings-password-form {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1.1rem;
+}
+
+.cmd-action-align-right {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.4rem;
+}
+
+/* ── IOS TOGGLE ROWS ─────────────────────────────────────────────────── */
+.cmd-settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
 }
 
 .cmd-setting-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.85rem 1rem;
-  background: var(--bg-ivory-soft);
+  padding: 1rem 1.2rem;
+  background: var(--card-bg-alt);
   border: 1px solid var(--border-beige);
-  border-radius: 12px;
-  gap: 1.5rem;
+  border-radius: 14px;
+  gap: 1rem;
 }
 
 .cmd-setting-info {
-  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .cmd-setting-label {
   font-size: 0.95rem;
+  font-weight: 700;
   color: var(--text-deep-navy);
-  display: block;
 }
 
 .cmd-setting-desc {
-  font-size: 0.82rem;
-  color: var(--text-navy-subtle);
-  margin-top: 0.15rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
 }
 
-/* iOS SWITCH PILL */
 .cmd-ios-switch {
   width: 48px;
-  height: 26px;
+  height: 28px;
+  background: var(--border-beige-dark);
   border-radius: 9999px;
-  background: #CBD5E1;
   padding: 3px;
-  position: relative;
   cursor: pointer;
-  transition: background-color 0.25s ease;
+  border: none;
+  position: relative;
+  transition: background 0.2s ease;
   flex-shrink: 0;
 }
 
-body.dark .cmd-ios-switch {
-  background: #475569;
+.cmd-ios-switch--active {
+  background: var(--accent-button);
 }
 
-.cmd-ios-switch--active {
-  background: var(--btn-teal-bg) !important;
+body.dark .cmd-ios-switch--active {
+  background: #00D4FF;
 }
 
 .cmd-ios-thumb {
   display: block;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
+  width: 22px;
+  height: 22px;
   background: #FFFFFF;
+  border-radius: 50%;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .cmd-ios-switch--active .cmd-ios-thumb {
-  transform: translateX(22px);
+  transform: translateX(20px);
 }
 
-/* DATA ACTIONS */
-.cmd-data-actions {
+/* ── DATA DANGER ACTIONS ─────────────────────────────────────────────── */
+.cmd-danger-actions {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
-  margin-top: 0.5rem;
 }
 
-.command-btn--danger {
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
-  border: 1px solid rgba(220, 38, 38, 0.3);
+.cmd-btn--danger {
+  color: var(--color-danger) !important;
+  border-color: var(--color-danger) !important;
 }
 
-.command-btn--danger:hover {
-  background: var(--color-danger);
-  color: #FFFFFF;
+.cmd-btn--danger:hover {
+  background: var(--color-danger-bg) !important;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 680px) {
+  .cmd-setting-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
   .cmd-theme-grid {
     grid-template-columns: 1fr;
   }

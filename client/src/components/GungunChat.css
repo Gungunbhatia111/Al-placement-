@@ -20,10 +20,49 @@
   overflow: hidden;
   border: 1.5px solid color-mix(in srgb, var(--gungun-color) 28%, transparent);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(24px) saturate(180%);
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.16), 0 0 64px color-mix(in srgb, var(--gungun-glow) 18%, transparent);
   animation: gungunSlideIn 0.3s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+}
+
+body.dark .gungun-panel {
+  background: rgba(21, 27, 56, 0.96);
+  border-color: rgba(77, 91, 255, 0.35);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.65), 0 0 40px rgba(0, 212, 255, 0.15);
+}
+
+body.dark .gungun-panel__title {
+  color: #F5F7FF;
+}
+
+body.dark .gungun-panel__header,
+body.dark .gungun-modes {
+  background: rgba(28, 36, 69, 0.7);
+  border-bottom-color: rgba(77, 91, 255, 0.2);
+}
+
+body.dark .gungun-mode {
+  background: rgba(28, 36, 69, 0.8);
+  border-color: rgba(77, 91, 255, 0.25);
+  color: #A5ADCB;
+}
+
+body.dark .gungun-message--assistant .gungun-bubble {
+  background: #1C2445;
+  color: #F5F7FF;
+  border-color: rgba(77, 91, 255, 0.2);
+}
+
+body.dark .gungun-footer {
+  background: #151B38;
+  border-top-color: rgba(77, 91, 255, 0.2);
+}
+
+body.dark .gungun-input {
+  background: #1C2445;
+  color: #F5F7FF;
+  border-color: rgba(77, 91, 255, 0.25);
 }
 
 .gungun-panel__header {

@@ -2,8 +2,82 @@
 // Uses Google Gemini (generous free tier). Swap the fetch URL/body for
 // OpenAI's /v1/chat/completions if you prefer that instead.
 
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const GEMINI_API_URL =
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent";
+  `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+
+const KNOWN_SKILLS = [
+  "JavaScript", "TypeScript", "Python", "Java", "C++", "C#", "Go", "Rust", "SQL",
+  "React", "Next.js", "Angular", "Vue", "Node.js", "Express", "Django", "Flask", "Spring Boot",
+  "MongoDB", "PostgreSQL", "MySQL", "Redis", "GraphQL", "REST API", "Microservices",
+  "Docker", "Kubernetes", "AWS", "GCP", "Azure", "Git", "CI/CD", "Linux",
+  "DSA", "System Design", "OOP", "DBMS", "HTML", "CSS", "Tailwind", "Machine Learning",
+];
+
+const extractResumeSkills = (text = "") => {
+  const lower = text.toLowerCase();
+  return KNOWN_SKILLS.filter((skill) => {
+    const escaped = skill.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, "i").test(lower);
+  });
+};
+
+const FIELD_PROFILES = [
+  {
+    field: "Data Science & Machine Learning",
+    keywords: ["Machine Learning", "Python", "SQL", "Pandas", "TensorFlow", "PyTorch", "Data", "Analytics"],
+  },
+  {
+    field: "DevOps & Cloud Engineering",
+    keywords: ["Docker", "Kubernetes", "AWS", "GCP", "Azure", "CI/CD", "Linux", "Terraform"],
+  },
+  {
+    field: "Full-Stack Web Development",
+    keywords: ["React", "Node.js", "Express", "MongoDB", "PostgreSQL", "Next.js", "REST API", "TypeScript", "JavaScript"],
+  },
+  {
+    field: "Frontend Engineering",
+    keywords: ["React", "Next.js", "Angular", "Vue", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind"],
+  },
+  {
+    field: "Backend & Distributed Systems",
+    keywords: ["Node.js", "Express", "Django", "Flask", "Spring Boot", "Java", "Go", "Microservices", "Redis", "MongoDB", "PostgreSQL", "MySQL", "GraphQL", "REST API"],
+  },
+  {
+    field: "Core CS & Systems Programming",
+    keywords: ["C++", "Java", "C#", "Rust", "DSA", "OOP", "DBMS", "System Design"],
+  },
+];
+
+const detectResumeExpertise = (resumeText = "") => {
+  const skills = extractResumeSkills(resumeText);
+  const lowerSkills = new Set(skills.map((s) => s.toLowerCase()));
+  const lowerText = resumeText.toLowerCase();
+
+  let bestField = "Software Engineering";
+  let bestScore = 0;
+
+  for (const profile of FIELD_PROFILES) {
+    let score = 0;
+    for (const kw of profile.keywords) {
+      if (lowerSkills.has(kw.toLowerCase()) || lowerText.includes(kw.toLowerCase())) {
+        score += 1;
+      }
+    }
+    // Slight preference for Full-Stack when both frontend and backend signals are strong
+    if (profile.field === "Full-Stack Web Development") {
+      const hasFe = lowerSkills.has("react") || lowerSkills.has("next.js") || lowerSkills.has("html");
+      const hasBe = lowerSkills.has("node.js") || lowerSkills.has("express") || lowerSkills.has("mongodb") || lowerSkills.has("sql");
+      if (hasFe && hasBe) score += 2;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestField = profile.field;
+    }
+  }
+
+  return { field: bestField, skills };
+};
 
 const ASSISTANT_PERSONA =
   "Your name is Gungun. You are a friendly AI placement assistant. When producing user-facing natural language, introduce yourself as: Hi, I am Gungun.";
@@ -20,19 +94,48 @@ const extractKeywords = (text = "") => {
     .slice(0, 8);
 };
 
-const fallbackQuestions = ({ resumeText, company, difficulty, count = 5 }) => {
-  const skills = extractKeywords(resumeText);
-  const skillList = skills.length ? skills.slice(0, 4).join(", ") : "your main technical skills";
+const fallbackQuestions = ({ resumeText, company, difficulty, count = 5, detectedField, detectedSkills }) => {
+  const expertise = detectedField ? { field: detectedField, skills: detectedSkills || [] } : detectResumeExpertise(resumeText);
+  const skills = expertise.skills.length ? expertise.skills : extractResumeSkills(resumeText);
+  const field = expertise.field || "Software Engineering";
+  const primarySkill = skills[0] || "your primary language";
+  const skillList = skills.length ? skills.slice(0, 4).join(", ") : "Data Structures, Algorithms, and System Design";
   const level = difficulty || "medium";
 
+  const fieldSpecific = {
+    "Frontend Engineering": [
+      `In ${primarySkill}, how do you diagnose and fix unnecessary re-renders or layout thrashing in a large UI for ${company}?`,
+      `How would you design an accessible, keyboard-navigable component library with state management and code-splitting?`,
+    ],
+    "Full-Stack Web Development": [
+      `Walk through the end-to-end architecture of a full-stack feature using ${skillList}: authentication, API validation, caching, and optimistic UI updates.`,
+      `How do you prevent N+1 database queries and secure REST/GraphQL endpoints against injection and CSRF in a production web app?`,
+    ],
+    "Backend & Distributed Systems": [
+      `Design a high-throughput ${company} backend service using ${skillList}. How do you handle rate limiting, idempotency, and database indexing at 10M+ rows?`,
+      `Explain how you would debug a memory leak or slow p99 latency spike in a microservice architecture.`,
+    ],
+    "Data Science & Machine Learning": [
+      `Given an imbalanced dataset in ${primarySkill}, how do you handle feature engineering, cross-validation, and choosing the right evaluation metric?`,
+      `How would you deploy, monitor for data drift, and A/B test a model in production at ${company}?`,
+    ],
+    "DevOps & Cloud Engineering": [
+      `Design a zero-downtime CI/CD pipeline using ${skillList} with automated rollback, secrets management, and health checks.`,
+      `How do you troubleshoot a crashing container or pod in production and right-size autoscaling policies?`,
+    ],
+  };
+
+  const specific = fieldSpecific[field] || [
+    `For a ${level} ${field} role at ${company}, design a scalable system or module using ${skillList} and explain your key trade-offs.`,
+    `Your resume highlights ${skillList}. Pick ${primarySkill} and explain a non-trivial technical challenge or performance bottleneck you solved with it.`,
+  ];
+
   const questions = [
-    `Tell me about one project from your resume that best matches ${company}. What problem did it solve and what was your exact contribution?`,
-    `Your resume mentions ${skillList}. Can you explain how you used these skills in a real project, including one technical challenge you solved?`,
-    `For a ${level} interview at ${company}, how would you design or improve one feature from your resume project for real users?`,
-    `Describe a time when something in your project did not work as expected. How did you debug it and what did you learn?`,
-    `Why do you want to join ${company}, and how do your resume projects or skills connect with the role you are targeting?`,
-    `If an interviewer asks you to optimize one part of your project, what would you improve first and why?`,
-    `Explain one technical concept from your resume in simple words, as if the interviewer is not familiar with your project.`,
+    ...specific,
+    `Given an array of integers and a target sum, how would you find all unique pairs in O(n) time? Walk through edge cases and space-time trade-offs for a ${company} interview.`,
+    `Tell me about a time a production bug or failing test blocked your ${field} project. How did you isolate the root cause and prevent regressions?`,
+    `If an interviewer at ${company} asks you to improve the security, testability, and reliability of your main project, what are the first three changes you would make?`,
+    `Explain one core computer science concept (concurrency, memory management, or CAP theorem) and how it applies to ${primarySkill}.`,
   ];
 
   return questions.slice(0, count);
@@ -41,26 +144,49 @@ const fallbackQuestions = ({ resumeText, company, difficulty, count = 5 }) => {
 const fallbackFeedback = ({ questions }) => {
   const answered = questions.filter((q) => (q.userAnswer || "").trim().length > 0).length;
   const total = Math.max(questions.length, 1);
-  const base = Math.round((answered / total) * 6) + 3;
-  const score = Math.max(1, Math.min(10, base));
+
+  if (answered === 0) {
+    return {
+      scores: {
+        technicalAccuracy: 0,
+        communication: 0,
+        confidence: 0,
+        overall: 0,
+      },
+      status: "unanswered",
+      strengths: [
+        "Session questions loaded and reviewed.",
+      ],
+      improvements: [
+        "Provide responses to each interview question before submitting so Gungun AI can evaluate your answers.",
+        "Aim for at least 3-4 structured sentences per question using the STAR method.",
+      ],
+      summary:
+        "Hi, I am Gungun. No responses were provided for any of the interview questions in this session. Because no answers were submitted, I cannot assess your technical expertise or communication skills. Please re-attempt the session and write out your responses!",
+    };
+  }
+
+  const base = Math.max(1, Math.min(10, Math.round((answered / total) * 6) + 1));
+  const isLow = base < 5;
 
   return {
     scores: {
-      technicalAccuracy: score,
-      communication: Math.max(1, score - 1),
-      confidence: score,
-      overall: score,
+      technicalAccuracy: base,
+      communication: Math.max(1, base - 1),
+      confidence: base,
+      overall: base,
     },
     strengths: [
-      "You completed the interview flow and connected answers to the asked questions.",
-      "You have resume-based material that can be shaped into stronger interview stories.",
+      "Completed the interview flow and submitted responses.",
+      "Attempted core placement questions.",
     ],
     improvements: [
       "Add specific project details, metrics, tools, and tradeoffs in each answer.",
       "Use a clear structure: situation, your action, technical decision, and result.",
     ],
-    summary:
-      "Gemini feedback is currently unavailable, so this is basic offline feedback. Improve each answer by adding concrete evidence from your resume and explaining your personal contribution clearly.",
+    summary: isLow
+      ? "Oh no! Several of your answers were incomplete or missed key technical principles required for campus placements. Review the gaps below and try again to boost your score."
+      : "You completed the interview round with good effort. Review the suggestions below to further polish your responses.",
   };
 };
 
@@ -82,22 +208,34 @@ const callGemini = async (prompt) => {
   return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
 };
 
-// Generates interview questions based on resume text + target company + difficulty.
+// Generates interview questions based on the candidate's resume (projects, experience, and technical skills).
 // Returns a plain array of question strings.
-const generateQuestions = async ({ resumeText, company, difficulty, count = 5 }) => {
+const generateQuestions = async ({ resumeText, company, difficulty, count = 5, detectedField, detectedSkills }) => {
+  const expertise = detectedField ? { field: detectedField, skills: detectedSkills || [] } : detectResumeExpertise(resumeText);
+  const skillsLine = expertise.skills.length ? expertise.skills.join(", ") : "General Software Engineering";
+  const hasSpecificCompany = company && company !== "Resume-Based Interview" && company !== "Practice Lab";
+
   const prompt = `
-${ASSISTANT_PERSONA}
+You are an expert technical interviewer conducting a ${difficulty}-level interview.
+${hasSpecificCompany ? `Target role/company context: ${company}.` : ""}
 
-You are an expert technical interviewer preparing questions for a candidate
-applying to ${company}. Difficulty level: ${difficulty}.
+Detected candidate expertise field: ${expertise.field}
+Detected technical skills from resume: ${skillsLine}
 
-Candidate resume summary (use this to tailor questions to their actual skills/projects):
+Candidate resume:
 """
-${resumeText.slice(0, 3000)}
+${resumeText.slice(0, 3500)}
 """
 
-Generate exactly ${count} interview questions relevant to this candidate and company.
-Mix technical and behavioral questions appropriately for the difficulty level.
+INSTRUCTIONS:
+1. Identify the candidate's actual PROJECTS, EXPERIENCE, and TECHNICAL SKILLS from the resume above.
+2. Generate exactly ${count} focused interview questions based directly on their projects, experience, and technical skills (${skillsLine}) in ${expertise.field}.
+3. Ask about:
+   - Architecture, design decisions, and trade-offs in their specific resume projects
+   - Deep technical questions on the exact languages, frameworks, and databases they listed
+   - Debugging, optimization, or real-world scenarios from their experience
+   - At least 1 problem-solving / DSA question relevant to their stack
+4. Do NOT start any question with "Hi, I am Gungun" or any greeting. Return direct, crisp interview questions only.
 
 Respond ONLY with a JSON array of strings, no markdown, no explanation. Example:
 ["Question 1 text", "Question 2 text"]
@@ -108,7 +246,7 @@ Respond ONLY with a JSON array of strings, no markdown, no explanation. Example:
     raw = await callGemini(prompt);
   } catch (err) {
     console.error("Gemini question generation failed:", err.message);
-    return fallbackQuestions({ resumeText, company, difficulty, count });
+    return fallbackQuestions({ resumeText, company, difficulty, count, detectedField: expertise.field, detectedSkills: expertise.skills });
   }
 
   const cleaned = raw.replace(/```json|```/g, "").trim();
@@ -117,13 +255,42 @@ Respond ONLY with a JSON array of strings, no markdown, no explanation. Example:
     return JSON.parse(cleaned);
   } catch (err) {
     console.error("Failed to parse AI question response as JSON:", raw);
-    return fallbackQuestions({ resumeText, company, difficulty, count });
+    return fallbackQuestions({ resumeText, company, difficulty, count, detectedField: expertise.field, detectedSkills: expertise.skills });
   }
 };
 
 // Analyzes a full interview (questions + user answers) and returns
 // structured feedback matching the Feedback model shape.
 const analyzeInterview = async ({ company, difficulty, questions }) => {
+  const answeredCount = questions.filter(
+    (q) => (q.userAnswer || "").trim().length > 0
+  ).length;
+
+  // Case 1: No responses provided
+  if (answeredCount === 0) {
+    return {
+      scores: {
+        technicalAccuracy: 0,
+        communication: 0,
+        confidence: 0,
+        overall: 0,
+      },
+      status: "unanswered",
+      strengths: [
+        `Initiated mock interview session for ${company} (${difficulty} difficulty).`,
+        "Session questions loaded and viewed.",
+      ],
+      improvements: [
+        "Please provide answers to each question before submitting so Gungun AI can evaluate your expertise.",
+        "Aim to answer with the STAR framework (Situation, Task, Action, Result) for situational questions.",
+        "Include technical keywords, syntax, and concrete concepts in your responses.",
+      ],
+      summary:
+        "Hi, I am Gungun. No answers were provided for any of the interview questions in this session. Because no responses were submitted, I am unable to assess your technical expertise or communication skills. Please re-attempt the mock interview and share detailed answers so I can provide you with comprehensive feedback.",
+    };
+  }
+
+  // Case 2: Candidate submitted answers
   const qaPairs = questions
     .map((q, i) => `Q${i + 1}: ${q.questionText}\nA${i + 1}: ${q.userAnswer || "(no answer given)"}`)
     .join("\n\n");
@@ -131,16 +298,18 @@ const analyzeInterview = async ({ company, difficulty, questions }) => {
   const prompt = `
 ${ASSISTANT_PERSONA}
 
-You are an expert interview coach reviewing a candidate's mock interview for
-${company} (difficulty: ${difficulty}).
+You are an expert technical interviewer reviewing a candidate's mock interview for ${company} (difficulty: ${difficulty}).
 
 Here are the questions and the candidate's answers:
 """
 ${qaPairs}
 """
 
-Evaluate the candidate and respond ONLY with a JSON object in exactly this shape,
-no markdown, no explanation:
+EVALUATION RULES:
+1. If the candidate's answers are wrong, incorrect, superficial, or nonsensical, assign an overall score below 5 (0-4) and explicitly start the summary with: "Oh no! Several of your answers were incorrect or missed key technical principles..." Then explain specifically what was wrong.
+2. If the candidate's answers are solid and correct, assign an appropriate score (5-10) with constructive feedback.
+
+Evaluate the candidate and respond ONLY with a JSON object in exactly this shape, no markdown, no explanation:
 
 {
   "scores": {
@@ -166,7 +335,12 @@ no markdown, no explanation:
   const cleaned = raw.replace(/```json|```/g, "").trim();
 
   try {
-    return JSON.parse(cleaned);
+    const parsed = JSON.parse(cleaned);
+    const overall = parsed.scores?.overall ?? 0;
+    if (overall < 5 && parsed.summary && !/oh no/i.test(parsed.summary)) {
+      parsed.summary = `Oh no! ${parsed.summary}`;
+    }
+    return parsed;
   } catch (err) {
     console.error("Failed to parse AI feedback response as JSON:", raw);
     return fallbackFeedback({ questions });
@@ -540,5 +714,13 @@ Respond ONLY with a JSON object matching this exact schema (no markdown formatti
   }
 };
 
-module.exports = { generateQuestions, analyzeInterview, chatWithGungun, analyzeResumeAI, analyzeResumeOffline };
+module.exports = {
+  generateQuestions,
+  analyzeInterview,
+  chatWithGungun,
+  analyzeResumeAI,
+  analyzeResumeOffline,
+  extractResumeSkills,
+  detectResumeExpertise,
+};
 

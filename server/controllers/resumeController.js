@@ -2,6 +2,7 @@ const fs = require("fs");
 const pdfParse = require("pdf-parse");
 const Resume = require("../models/Resume");
 const User = require("../models/User");
+const { analyzeResumeAI, extractResumeSkills } = require("../services/aiService");
 
 // @route  POST /api/resumes/upload  (protected, multipart/form-data, field name: "resume")
 const uploadResume = async (req, res, next) => {
@@ -12,12 +13,14 @@ const uploadResume = async (req, res, next) => {
 
     const dataBuffer = fs.readFileSync(req.file.path);
     const parsed = await pdfParse(dataBuffer);
+    const extractedSkills = extractResumeSkills(parsed.text || "");
 
     const resume = await Resume.create({
       user: req.user._id,
       fileName: req.file.originalname,
       filePath: req.file.path,
       extractedText: parsed.text,
+      skills: extractedSkills,
       parsedAt: new Date(),
     });
 
@@ -28,6 +31,7 @@ const uploadResume = async (req, res, next) => {
       _id: resume._id,
       fileName: resume.fileName,
       extractedText: resume.extractedText,
+      skills: resume.skills,
       message: "Resume uploaded and parsed successfully",
     });
   } catch (error) {
@@ -51,7 +55,6 @@ const getMyResume = async (req, res, next) => {
 // @route  POST /api/resumes/analyze  (optional protection, body: { resumeText, jobDescription, targetRole })
 const analyzeResume = async (req, res, next) => {
   try {
-    const { analyzeResumeAI } = require("../services/aiService");
     const { resumeText, jobDescription, targetRole } = req.body;
 
     if (!resumeText || typeof resumeText !== "string" || !resumeText.trim()) {
@@ -82,14 +85,21 @@ const analyzeResume = async (req, res, next) => {
     }
 
     if (req.user?._id) {
+      const extractedSkills = extractResumeSkills(resumeText);
       if (!existingResume) {
         existingResume = new Resume({
           user: req.user._id,
           fileName: "Pasted_Resume.txt",
           filePath: "N/A",
           extractedText: resumeText,
+          skills: extractedSkills,
           parsedAt: new Date(),
         });
+      } else {
+        existingResume.extractedText = resumeText;
+        if (extractedSkills.length > 0) {
+          existingResume.skills = extractedSkills;
+        }
       }
 
       existingResume.latestAnalysis = result;
@@ -104,6 +114,7 @@ const analyzeResume = async (req, res, next) => {
       });
 
       await existingResume.save();
+      await User.findByIdAndUpdate(req.user._id, { resume: existingResume._id });
     }
 
     res.status(200).json(result);

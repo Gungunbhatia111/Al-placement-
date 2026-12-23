@@ -1,15 +1,18 @@
-/* ATS Resume Analyzer Dashboard Styling */
+/* ==========================================================================
+   AI PLACEMENT ASSISTANT — ATS RESUME REVIEWER
+   Dual-Theme Support (Cozy Lavender Light + Futuristic AI Dark)
+   Preserves all 7 ATS categories, simulation checkboxes, and AI doctor
+   ========================================================================== */
 
 .ats-analyzer-container {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 1.5rem;
-  color: #f9f9fc;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  font-family: var(--font-body);
 }
 
-/* HERO & INPUT SECTION */
+/* ── HERO & INPUT SECTION ────────────────────────────────────────────── */
 .ats-hero-header {
   text-align: center;
   margin-bottom: 2rem;
@@ -18,72 +21,90 @@
 .ats-eyebrow-pill {
   display: inline-block;
   padding: 0.35rem 1rem;
-  border-radius: 9999px;
-  background: rgba(99, 102, 241, 0.15);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  color: #818cf8;
-  font-size: 0.85rem;
-  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   margin-bottom: 0.75rem;
 }
 
 .ats-hero-title {
-  font-size: 2.25rem;
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
   font-weight: 800;
-  color: #0a0a0a;
+  color: var(--text-deep-navy);
   margin-bottom: 0.5rem;
   letter-spacing: -0.02em;
 }
 
 .ats-hero-subtitle {
-  font-size: 1rem;
-  color: #94a3b8;
-  max-width: 700px;
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  max-width: 720px;
   margin: 0 auto;
   line-height: 1.6;
 }
 
 .ats-error-banner {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #fca5a5;
+  background: var(--color-danger-bg);
+  border: 1.5px solid var(--color-danger);
+  color: var(--color-danger);
   padding: 1rem 1.25rem;
-  border-radius: 12px;
+  border-radius: 14px;
   font-size: 0.95rem;
   font-weight: 600;
   margin-bottom: 1.5rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
 .ats-input-card {
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 2rem;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  background: var(--card-bg);
+  border: 1px solid var(--border-beige);
+  border-radius: 24px;
+  padding: 2.2rem;
+  box-shadow: var(--shadow-md);
+  transition: all 0.25s ease;
+}
+
+body.dark .ats-input-card {
+  border-color: rgba(77, 91, 255, 0.25);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 .ats-input-tabs {
   margin-bottom: 1.5rem;
+  display: flex;
+  gap: 0.6rem;
 }
 
 .ats-tab-btn {
-  background: rgba(30, 41, 59, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #f8fafc;
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
+  color: var(--text-main);
   padding: 0.6rem 1.25rem;
-  border-radius: 10px;
-  font-weight: 600;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ats-tab-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-primary);
 }
 
 .ats-dropzone {
-  border: 2px dashed rgba(99, 102, 241, 0.4);
-  background: rgba(30, 41, 59, 0.5);
-  border-radius: 16px;
-  padding: 2.5rem 1.5rem;
+  border: 2px dashed var(--accent-primary);
+  background: var(--card-bg-alt);
+  border-radius: 18px;
+  padding: 2.8rem 1.8rem;
   text-align: center;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -91,77 +112,86 @@
 }
 
 .ats-dropzone:hover {
-  border-color: #6366f1;
-  background: rgba(99, 102, 241, 0.08);
+  border-color: var(--accent-button);
+  background: var(--surface-hover);
+  transform: translateY(-2px);
 }
 
 .ats-dropzone__icon {
-  font-size: 2.5rem;
-  margin-bottom: 0.5rem;
+  font-size: 2.8rem;
+  margin-bottom: 0.6rem;
 }
 
 .ats-dropzone__title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #f1f5f9;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-deep-navy);
 }
 
 .ats-dropzone__sub {
-  font-size: 0.85rem;
-  color: #64748b;
-  margin-top: 0.25rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
 }
 
 .ats-divider {
   text-align: center;
-  color: #64748b;
-  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
   margin: 1.5rem 0;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-weight: 600;
 }
 
 .ats-textarea {
   width: 100%;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  padding: 1rem;
-  color: #f8fafc;
-  font-family: inherit;
+  background: var(--card-bg-alt);
+  border: 1.5px solid var(--border-beige);
+  border-radius: 14px;
+  padding: 1.1rem;
+  color: var(--text-main);
+  font-family: var(--font-body);
   font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: 1.6;
   resize: vertical;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
 }
 
 .ats-textarea:focus {
   outline: none;
-  border-color: #6366f1;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  border-color: var(--accent-primary);
+  background: var(--card-bg);
+  box-shadow: 0 0 0 3px var(--accent-gold-soft);
 }
 
 .ats-field-error {
-  color: #fca5a5;
-  font-size: 0.85rem;
+  color: var(--color-danger);
+  font-size: 0.86rem;
+  font-weight: 600;
   margin-top: 0.5rem;
 }
 
 .ats-field-success {
-  color: #6ee7b7;
-  font-size: 0.85rem;
+  color: var(--color-success);
+  font-size: 0.86rem;
+  font-weight: 600;
   margin-top: 0.5rem;
 }
 
-/* JOB DESCRIPTION SECTION */
+/* ── JOB DESCRIPTION SECTION ─────────────────────────────────────────── */
 .ats-jd-section {
   margin-top: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid var(--border-beige);
+  border-radius: 16px;
+  background: var(--card-bg-alt);
   overflow: hidden;
+  transition: all 0.2s ease;
 }
 
 .ats-jd-header {
-  padding: 1rem 1.25rem;
+  padding: 1.1rem 1.4rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -173,35 +203,41 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-weight: 700;
-  color: #f1f5f9;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text-deep-navy);
 }
 
 .ats-jd-tag {
-  font-size: 0.75rem;
-  padding: 0.15rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
   border-radius: 6px;
-  background: rgba(99, 102, 241, 0.2);
-  color: #a5b4fc;
+  background: var(--accent-gold-soft);
+  color: var(--accent-primary);
 }
 
 .ats-toggle-btn {
   background: transparent;
   border: none;
-  color: #818cf8;
-  font-weight: 600;
+  color: var(--accent-primary);
+  font-weight: 700;
+  font-size: 0.88rem;
   cursor: pointer;
 }
 
 .ats-jd-body {
-  padding: 0 1.25rem 1.25rem 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 1.4rem 1.4rem 1.4rem;
+  border-top: 1px solid var(--border-beige);
 }
 
 .ats-jd-desc {
   font-size: 0.88rem;
-  color: #94a3b8;
-  margin: 0.75rem 0;
+  color: var(--text-secondary);
+  margin: 0.85rem 0;
+  line-height: 1.5;
 }
 
 .ats-preset-chips {
@@ -212,64 +248,84 @@
 }
 
 .ats-preset-chip {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
-  padding: 0.4rem 0.8rem;
-  border-radius: 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-beige);
+  color: var(--text-secondary);
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.16s ease;
 }
 
 .ats-preset-chip:hover,
 .ats-preset-chip--active {
-  background: #6366f1;
-  color: #ffffff;
-  border-color: #6366f1;
+  background: var(--accent-button);
+  color: #FFFFFF !important;
+  border-color: var(--accent-button);
+  font-weight: 700;
+}
+
+body.dark .ats-preset-chip--active {
+  background: linear-gradient(135deg, #4D5BFF 0%, #00D4FF 100%);
+  color: #0B1026 !important;
+  border-color: transparent;
 }
 
 .ats-action-row {
-  margin-top: 1.75rem;
+  margin-top: 1.8rem;
   display: flex;
   justify-content: flex-end;
 }
 
 .ats-primary-btn {
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent-button) 0%, var(--accent-primary) 100%);
+  color: #FFFFFF;
   border: none;
-  padding: 0.9rem 2rem;
-  border-radius: 12px;
+  padding: 0.9rem 2.2rem;
+  border-radius: var(--radius-pill);
   font-weight: 700;
   font-size: 1.05rem;
   cursor: pointer;
-  box-shadow: 0 10px 20px rgba(99, 102, 241, 0.35);
-  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.22s ease;
+}
+
+body.dark .ats-primary-btn {
+  background: linear-gradient(135deg, #4D5BFF 0%, #00D4FF 100%);
+  color: #0B1026;
+  font-weight: 800;
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.35);
 }
 
 .ats-primary-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(99, 102, 241, 0.45);
+  filter: brightness(1.08);
+  box-shadow: var(--shadow-md);
 }
 
-/* SCANNING CARD */
+/* ── SCANNING MODAL / OVERLAY ────────────────────────────────────────── */
 .ats-scanning-card {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 3rem 2rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-beige);
+  border-radius: 24px;
+  padding: 3rem 2.2rem;
   text-align: center;
-  max-width: 600px;
+  max-width: 620px;
   margin: 3rem auto;
+  box-shadow: var(--shadow-lg);
+}
+
+body.dark .ats-scanning-card {
+  border-color: rgba(77, 91, 255, 0.3);
 }
 
 .ats-spinner {
-  width: 48px;
-  height: 48px;
-  border: 4px solid rgba(99, 102, 241, 0.2);
-  border-top-color: #6366f1;
+  width: 52px;
+  height: 52px;
+  border: 4px solid var(--card-bg-alt);
+  border-top-color: var(--accent-primary);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin: 0 auto 1.5rem auto;
@@ -280,15 +336,17 @@
 }
 
 .ats-scanning-title {
-  font-size: 1.5rem;
-  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-deep-navy);
   margin-bottom: 0.5rem;
 }
 
 .ats-scanning-sub {
-  font-size: 0.9rem;
-  color: #94a3b8;
-  margin-bottom: 1.5rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.8rem;
 }
 
 .ats-scan-steps {
@@ -302,189 +360,232 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: 0.9rem;
-  color: #64748b;
-  padding: 0.5rem 0.75rem;
-  border-radius: 8px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
 }
 
 .ats-scan-step--done {
-  color: #34d399;
+  color: var(--color-success);
+  font-weight: 600;
 }
 
 .ats-scan-step--active {
-  color: #818cf8;
-  font-weight: 600;
-  background: rgba(99, 102, 241, 0.1);
+  color: var(--accent-primary);
+  font-weight: 700;
+  background: var(--accent-gold-soft);
 }
 
-/* RESULTS DASHBOARD */
+/* ── RESULTS DASHBOARD ───────────────────────────────────────────────── */
 .ats-results-topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.6rem;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .ats-results-title {
-  font-size: 1.8rem;
+  font-family: var(--font-serif);
+  font-size: 2rem;
   font-weight: 800;
-  color: #0F3D39;;
+  color: var(--text-deep-navy);
 }
 
 .ats-results-meta {
-  font-size: 0.9rem;
-  color: #94a3b8;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
 }
 
 .ats-secondary-btn {
-  background: rgba(30, 41, 59, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #cbd5e1;
-  padding: 0.6rem 1.2rem;
-  border-radius: 10px;
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
+  color: var(--text-main);
+  padding: 0.65rem 1.3rem;
+  border-radius: var(--radius-pill);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  transition: all 0.18s ease;
 }
 
-/* SCORE HERO */
+.ats-secondary-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* ── SCORE HERO ──────────────────────────────────────────────────────── */
 .ats-score-hero {
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  padding: 2rem;
-  margin-bottom: 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-beige);
+  border-radius: 22px;
+  padding: 2.2rem;
+  margin-bottom: 1.6rem;
+  box-shadow: var(--shadow-sm);
+}
+
+body.dark .ats-score-hero {
+  border-color: rgba(77, 91, 255, 0.25);
 }
 
 .ats-score-main {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 2.2rem;
   flex-wrap: wrap;
 }
 
 .ats-score-circle {
-  width: 110px;
-  height: 110px;
+  width: 115px;
+  height: 115px;
   border-radius: 50%;
-  background: rgba(99, 102, 241, 0.15);
-  border: 3px solid #6366f1;
+  background: var(--card-bg-alt);
+  border: 4px solid var(--accent-primary);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 25px rgba(99, 102, 241, 0.3);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+body.dark .ats-score-circle {
+  box-shadow: 0 0 28px rgba(0, 212, 255, 0.28);
 }
 
 .ats-score-number {
-  font-size: 2.2rem;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
   font-weight: 900;
-  color: #ffffff;
+  color: var(--text-deep-navy);
   line-height: 1;
 }
 
 .ats-score-denom {
-  font-size: 0.8rem;
-  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
 }
 
 .ats-status-row {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.85rem;
   align-items: center;
   flex-wrap: wrap;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
 }
 
 .ats-status-badge {
   padding: 0.4rem 1rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   font-size: 0.9rem;
   font-weight: 700;
+  font-family: var(--font-mono);
 }
 
 .ats-status-badge--strong {
-  background: rgba(16, 185, 129, 0.2);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.4);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
 }
 
 .ats-status-badge--warn {
-  background: rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning);
 }
 
 .ats-status-badge--danger {
-  background: rgba(239, 68, 68, 0.2);
-  color: #fca5a5;
-  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
 }
 
 .ats-jobmatch-pill {
   padding: 0.4rem 1rem;
-  border-radius: 9999px;
-  background: rgba(99, 102, 241, 0.2);
-  color: #c7d2fe;
-  border: 1px solid rgba(99, 102, 241, 0.4);
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold-soft);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
   font-size: 0.9rem;
   font-weight: 700;
+  font-family: var(--font-mono);
 }
 
 .ats-delta-banner {
-  margin-top: 0.5rem;
-  font-size: 0.88rem;
-  color: #a7f3d0;
-  font-weight: 600;
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--color-success);
+  font-weight: 700;
 }
 
-/* TAB BAR */
+/* ── TAB BAR ─────────────────────────────────────────────────────────── */
 .ats-tab-bar {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.55rem;
   overflow-x: auto;
-  padding-bottom: 0.5rem;
-  margin-bottom: 1.5rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.6rem;
 }
 
 .ats-tab-item {
-  background: rgba(30, 41, 59, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
-  padding: 0.6rem 1.1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-beige);
+  color: var(--text-secondary);
+  padding: 0.65rem 1.15rem;
   border-radius: 12px;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.18s ease;
 }
 
-.ats-tab-item:hover,
+.ats-tab-item:hover {
+  background: var(--surface-hover);
+  color: var(--text-main);
+  border-color: var(--border-beige-dark);
+}
+
 .ats-tab-item--active {
-  background: #6366f1;
-  color: #ffffff;
-  border-color: #6366f1;
+  background: var(--accent-button) !important;
+  color: #FFFFFF !important;
+  border-color: var(--accent-button) !important;
+  box-shadow: var(--shadow-sm);
 }
 
-/* PANELS */
+body.dark .ats-tab-item--active {
+  background: linear-gradient(135deg, #4D5BFF 0%, #00D4FF 100%) !important;
+  color: #0B1026 !important;
+  border-color: transparent !important;
+}
+
+/* ── PANELS & TABLES ─────────────────────────────────────────────────── */
 .ats-panel {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 18px;
-  padding: 1.75rem;
-  margin-bottom: 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-beige);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 1.6rem;
+  box-shadow: var(--shadow-sm);
+}
+
+body.dark .ats-panel {
+  border-color: rgba(77, 91, 255, 0.22);
 }
 
 .ats-panel-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #f8fafc;
-  margin-bottom: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-deep-navy);
+  margin-bottom: 1.3rem;
 }
 
-/* TABLE */
 .ats-table-wrap {
   overflow-x: auto;
 }
@@ -496,400 +597,438 @@
 }
 
 .ats-table th {
-  padding: 0.75rem 1rem;
-  color: #94a3b8;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.85rem 1rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-beige);
 }
 
 .ats-table td {
-  padding: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 0.9rem;
+  padding: 1.1rem 1rem;
+  border-bottom: 1px solid var(--border-beige);
+  font-size: 0.92rem;
+  color: var(--text-main);
 }
 
 .ats-td-bold {
-  font-weight: 600;
-  color: #f1f5f9;
+  font-weight: 700;
+  color: var(--text-deep-navy);
 }
 
-.ats-td-score--good { color: #34d399; font-weight: 700; }
-.ats-td-score--warn { color: #fbbf24; font-weight: 700; }
-.ats-td-score--bad { color: #fca5a5; font-weight: 700; }
+.ats-td-score--good { color: var(--color-success); font-weight: 800; font-family: var(--font-mono); }
+.ats-td-score--warn { color: var(--color-warning); font-weight: 800; font-family: var(--font-mono); }
+.ats-td-score--bad  { color: var(--color-danger); font-weight: 800; font-family: var(--font-mono); }
 
-.ats-mini-bar-track {
-  width: 100%;
-  max-width: 160px;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 9999px;
-  overflow: hidden;
-}
-
-.ats-mini-bar-fill {
-  height: 100%;
-  border-radius: 9999px;
-}
-
-.ats-tone-good { background: #10b981; }
-.ats-tone-warn { background: #f59e0b; }
-.ats-tone-bad { background: #ef4444; }
-
-/* RISKS & KEYWORDS */
+/* ── RISKS & KEYWORDS ────────────────────────────────────────────────── */
 .ats-risk-list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 .ats-risk-card {
-  background: rgba(30, 41, 59, 0.6);
-  border-left: 4px solid #ef4444;
-  padding: 0.9rem 1.1rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  color: #f8fafc;
+  background: var(--card-bg-alt);
+  border-left: 4.5px solid var(--color-danger);
+  border-top: 1px solid var(--border-beige);
+  border-right: 1px solid var(--border-beige);
+  border-bottom: 1px solid var(--border-beige);
+  padding: 1rem 1.25rem;
+  border-radius: 0 12px 12px 0;
+  font-size: 0.92rem;
+  color: var(--text-main);
 }
 
 .ats-keyword-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.4rem;
 }
 
 .ats-keyword-box {
-  background: rgba(30, 41, 59, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 1.25rem;
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
+  border-radius: 14px;
+  padding: 1.4rem;
 }
 
 .ats-keyword-box h4 {
-  font-size: 0.95rem;
-  font-weight: 700;
-  margin-bottom: 0.75rem;
-  color: #f1f5f9;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 0.85rem;
+  color: var(--text-deep-navy);
 }
 
 .ats-chip-wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
 }
 
 .ats-chip {
-  padding: 0.3rem 0.6rem;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
 }
 
-.ats-chip--green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
-.ats-chip--red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
-.ats-chip--yellow { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+.ats-chip--green { background: var(--color-success-bg); color: var(--color-success); border: 1px solid var(--color-success); }
+.ats-chip--red   { background: var(--color-danger-bg); color: var(--color-danger); border: 1px solid var(--color-danger); }
+.ats-chip--yellow{ background: var(--color-warning-bg); color: var(--color-warning); border: 1px solid var(--color-warning); }
 
-/* BULLET REWRITES */
+/* ── BULLET REWRITES ─────────────────────────────────────────────────── */
 .ats-bullet-fix-list {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.4rem;
 }
 
 .ats-rewrite-card {
-  background: rgba(30, 41, 59, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  padding: 1.25rem;
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
+  border-radius: 16px;
+  padding: 1.4rem;
 }
 
 .ats-rewrite-badge {
-  background: rgba(245, 158, 11, 0.2);
-  color: #fde68a;
-  border: 1px solid rgba(245, 158, 11, 0.4);
-  padding: 0.25rem 0.75rem;
-  border-radius: 6px;
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning);
+  padding: 0.28rem 0.8rem;
+  border-radius: 8px;
   font-size: 0.82rem;
   font-weight: 700;
+  font-family: var(--font-mono);
 }
 
 .ats-rewrite-why, .ats-rewrite-how {
-  font-size: 0.88rem;
-  color: #cbd5e1;
-  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 0.7rem;
+  line-height: 1.5;
 }
 
 .ats-code-comparison {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: 0.85rem;
+  margin-top: 1.1rem;
 }
 
 .ats-code-box {
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
-  font-family: 'Fira Code', monospace;
-  font-size: 0.88rem;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .ats-code-box--before {
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.25);
-  color: #fca5a5;
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
 }
 
 .ats-code-box--after {
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  color: #6ee7b7;
+  background: var(--color-success-bg);
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
 }
 
 .ats-code-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .ats-code-label {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.76rem;
+  font-weight: 800;
   text-transform: uppercase;
 }
 
 .ats-copy-btn {
-  background: #10b981;
-  color: #ffffff;
+  background: var(--color-success);
+  color: #FFFFFF;
   border: none;
-  padding: 0.25rem 0.65rem;
+  padding: 0.3rem 0.75rem;
   border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.76rem;
+  font-weight: 700;
   cursor: pointer;
+  transition: transform 0.15s ease;
 }
 
-/* GUIDE */
+.ats-copy-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ── GUIDE & VERDICT ─────────────────────────────────────────────────── */
 .ats-guide-list {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.4rem;
 }
 
 .ats-guide-card {
-  background: rgba(30, 41, 59, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  padding: 1.25rem;
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
+  border-radius: 16px;
+  padding: 1.4rem;
 }
 
 .ats-guide-priority {
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
   font-weight: 800;
-  color: #818cf8;
-  margin-bottom: 0.75rem;
+  color: var(--accent-primary);
+  margin-bottom: 0.85rem;
 }
 
 .ats-guide-row {
   display: flex;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  margin-bottom: 0.4rem;
-  color: #cbd5e1;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  margin-bottom: 0.45rem;
+  color: var(--text-main);
 }
 
 .ats-guide-label {
   font-weight: 700;
-  color: #f1f5f9;
-  min-width: 110px;
+  color: var(--text-deep-navy);
+  min-width: 120px;
 }
 
 .ats-guide-example {
-  margin-top: 0.75rem;
-  background: rgba(15, 23, 42, 0.7);
-  padding: 0.75rem;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  color: #93c5fd;
+  margin-top: 0.85rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-beige);
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
 }
 
-/* VERDICT */
 .ats-verdict-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-  margin-bottom: 1.25rem;
+  gap: 1.4rem;
+  margin-bottom: 1.4rem;
 }
 
 .ats-verdict-card {
-  background: rgba(30, 41, 59, 0.5);
-  border-radius: 12px;
-  padding: 1.25rem;
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
+  border-radius: 14px;
+  padding: 1.4rem;
 }
 
 .ats-verdict-card h4 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 0.85rem;
+  color: var(--text-deep-navy);
 }
 
 .ats-verdict-card ul {
   list-style: none;
   padding: 0;
-  font-size: 0.9rem;
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-main);
 }
 
 .ats-verdict-card li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
+  line-height: 1.5;
 }
 
 .ats-top-actions-box {
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  border-radius: 14px;
-  padding: 1.25rem;
+  background: var(--accent-gold-soft);
+  border: 1px solid var(--accent-primary);
+  border-radius: 16px;
+  padding: 1.4rem;
 }
 
 .ats-top-actions-box h4 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #a5b4fc;
-  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-deep-navy);
+  margin-bottom: 0.85rem;
 }
 
 .ats-top-actions-box ol {
-  padding-left: 1.25rem;
-  color: #e2e8f0;
-  font-size: 0.92rem;
-  line-height: 1.6;
+  padding-left: 1.3rem;
+  color: var(--text-main);
+  font-size: 0.94rem;
+  line-height: 1.65;
 }
 
-/* SIMULATOR */
+/* ── SIMULATOR ───────────────────────────────────────────────────────── */
 .ats-sim-score-box {
-  background: rgba(30, 41, 59, 0.8);
-  border-radius: 12px;
-  padding: 1.25rem;
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
+  border-radius: 14px;
+  padding: 1.4rem;
   text-align: center;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.4rem;
 }
 
 .ats-sim-val {
-  font-size: 1.3rem;
-  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-deep-navy);
 }
 
 .ats-sim-delta {
-  font-size: 0.9rem;
-  color: #34d399;
-  font-weight: 600;
-  margin-top: 0.25rem;
+  font-size: 0.92rem;
+  color: var(--color-success);
+  font-weight: 700;
+  font-family: var(--font-mono);
+  margin-top: 0.3rem;
 }
 
 .ats-sim-checklist {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.9rem;
 }
 
 .ats-sim-item {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  background: rgba(30, 41, 59, 0.4);
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
+  gap: 0.85rem;
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
+  padding: 0.9rem 1.15rem;
+  border-radius: 12px;
   cursor: pointer;
-  font-size: 0.92rem;
-  color: #f1f5f9;
+  font-size: 0.94rem;
+  color: var(--text-main);
+  transition: all 0.18s ease;
+}
+
+.ats-sim-item:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-primary);
 }
 
 .ats-sim-item input {
-  width: 18px;
-  height: 18px;
-  accent-color: #6366f1;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--accent-button);
 }
 
-/* EXPORT */
+/* ── EXPORT & DOCTOR CHAT ────────────────────────────────────────────── */
 .ats-textarea--export {
-  font-family: 'Fira Code', monospace;
-  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  background: var(--card-bg-alt);
 }
 
 .ats-copy-report-btn {
   margin-top: 1rem;
 }
 
-/* ITERATION REMINDER FOOTER */
 .ats-iteration-reminder-footer {
-  background: rgba(99, 102, 241, 0.15);
-  border: 1px dashed rgba(99, 102, 241, 0.5);
-  color: #c7d2fe;
-  padding: 1rem 1.25rem;
-  border-radius: 12px;
-  font-size: 0.95rem;
+  background: var(--accent-gold-soft);
+  border: 1.5px dashed var(--accent-primary);
+  color: var(--text-main);
+  padding: 1.1rem 1.4rem;
+  border-radius: 14px;
+  font-size: 0.96rem;
   font-weight: 600;
   text-align: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.6rem;
 }
 
-/* ASK AI DOCTOR CARD */
 .ats-doctor-card {
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
-  padding: 1.25rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-beige);
+  border-radius: 18px;
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+body.dark .ats-doctor-card {
+  border-color: rgba(77, 91, 255, 0.25);
 }
 
 .ats-doctor-header {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #f8fafc;
-  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-deep-navy);
+  margin-bottom: 0.4rem;
 }
 
 .ats-doctor-sub {
-  font-size: 0.85rem;
-  color: #94a3b8;
-  margin-bottom: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.85rem;
 }
 
 .ats-doctor-input-row {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 .ats-doctor-input {
   flex: 1;
-  background: rgba(30, 41, 59, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  padding: 0.6rem 1rem;
-  color: #ffffff;
-  font-size: 0.9rem;
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.ats-doctor-input:focus {
+  border-color: var(--accent-primary);
 }
 
 .ats-doctor-btn {
-  background: #6366f1;
-  color: #ffffff;
+  background: var(--accent-button);
+  color: #FFFFFF;
   border: none;
-  padding: 0.6rem 1.25rem;
-  border-radius: 8px;
-  font-size: 0.88rem;
-  font-weight: 600;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+body.dark .ats-doctor-btn {
+  background: #4D5BFF;
+}
+
+.ats-doctor-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
 }
 
 .ats-doctor-reply {
-  margin-top: 0.85rem;
-  background: rgba(30, 41, 59, 0.6);
-  padding: 0.85rem;
-  border-radius: 8px;
-  font-size: 0.88rem;
-  color: #e2e8f0;
-  line-height: 1.5;
+  margin-top: 1rem;
+  background: var(--card-bg-alt);
+  border: 1px solid var(--border-beige);
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  line-height: 1.55;
 }
 
-/* RESPONSIVE BREAKPOINTS */
 @media (max-width: 768px) {
   .ats-verdict-grid {
     grid-template-columns: 1fr;

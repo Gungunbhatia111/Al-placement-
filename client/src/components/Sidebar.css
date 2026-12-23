@@ -1,12 +1,18 @@
 .sidebar {
   width: 250px;
   flex-shrink: 0;
-  background-color: var(--text-deep-navy);
+  background: var(--card-bg);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   padding: 24px 16px;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid var(--border-beige);
+  transition: all 0.25s ease;
+}
+
+body.dark .sidebar {
+  background: linear-gradient(180deg, #0B1026 0%, #151B38 100%);
+  border-right-color: rgba(77, 91, 255, 0.2);
 }
 
 .sidebar__brand {
@@ -15,41 +21,48 @@
   gap: 12px;
   padding: 0 8px 20px;
   margin-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--border-beige);
+  text-decoration: none;
 }
 
 .sidebar__mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-button) 0%, var(--accent-primary) 100%);
   color: #FFFFFF;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+  box-shadow: 0 4px 16px rgba(112, 86, 189, 0.25);
+}
+
+body.dark .sidebar__mark {
+  color: #0B1026;
+  font-weight: 800;
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.35);
 }
 
 .sidebar__wordmark {
   display: flex;
   flex-direction: column;
   font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  color: #F8FAFC;
-  line-height: 1.25;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-deep-navy);
+  line-height: 1.2;
 }
 
 .sidebar__sub {
   font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: #94A3B8;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--accent-primary);
   text-transform: uppercase;
   margin-top: 2px;
 }
@@ -57,7 +70,7 @@
 .sidebar__nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   flex: 1;
 }
 
@@ -66,52 +79,61 @@
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  border-radius: 10px;
-  color: #94A3B8;
+  border-radius: 12px;
+  color: var(--text-secondary);
   font-family: var(--font-body);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
-  transition: all 0.15s ease;
+  transition: all 0.18s ease;
 }
 
 .sidebar__item:hover {
-  background-color: rgba(255, 255, 255, 0.06);
-  color: #F8FAFC;
+  background: var(--surface-hover);
+  color: var(--text-main);
+  transform: translateX(2px);
 }
 
 .sidebar__item--active {
-  background-color: var(--accent-gold);
-  color: #FFFFFF;
-  font-weight: 600;
-  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+  background: linear-gradient(135deg, var(--accent-button) 0%, var(--accent-primary) 100%);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(112, 86, 189, 0.28);
+}
+
+body.dark .sidebar__item--active {
+  background: linear-gradient(135deg, #4D5BFF 0%, #00D4FF 100%);
+  color: #0B1026 !important;
+  font-weight: 800;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.28);
 }
 
 .sidebar__item--active svg {
-  stroke: #FFFFFF;
+  stroke: currentColor;
 }
 
 .sidebar__logout {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
-  border-radius: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
   background: none;
   border: none;
-  color: #64748B;
+  color: var(--color-danger);
   font-family: var(--font-body);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   margin-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border-beige);
   padding-top: 16px;
   cursor: pointer;
-  transition: color 0.15s ease;
+  transition: all 0.18s ease;
 }
 
 .sidebar__logout:hover {
-  color: #F8FAFC;
+  background: var(--color-danger-bg);
+  transform: translateX(2px);
 }
 
 @media (max-width: 900px) {

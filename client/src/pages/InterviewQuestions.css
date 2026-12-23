@@ -1,161 +1,212 @@
-/* Command Center Interview Practice Styling */
+/* ==========================================================================
+   AI PLACEMENT ASSISTANT — INTERVIEW PRACTICE LAB
+   Dual-Theme Support (Cozy Lavender Light + Futuristic AI Dark)
+   ========================================================================== */
 
 .cmd-interview-page {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.8rem;
 }
 
 .cmd-interview-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .cmd-toast-message {
-  background: var(--bg-ivory-soft);
-  border: 1px solid var(--border-beige);
-  color: var(--text-deep-navy);
-  padding: 0.75rem 1rem;
-  border-radius: 10px;
-  font-size: 0.9rem;
+  background: var(--accent-gold-soft);
+  border: 1px solid var(--accent-primary);
+  color: var(--text-main);
+  padding: 0.85rem 1.2rem;
+  border-radius: 12px;
+  font-size: 0.92rem;
   font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .cmd-job-prep-banner {
-  background: linear-gradient(135deg, #0F3D39 0%, #072926 100%);
-  color: #FFFFFF;
-  border-radius: var(--radius-card);
-  padding: 1.25rem 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: var(--shadow-md);
+  background: var(--card-bg);
+  color: var(--text-main);
+  border-radius: 20px;
+  padding: 1.4rem 1.8rem;
+  border: 1px solid var(--border-beige);
+  border-left: 5px solid var(--accent-primary);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+}
+
+body.dark .cmd-job-prep-banner {
+  border-color: rgba(77, 91, 255, 0.25);
+  border-left-color: #00D4FF;
 }
 
 .cmd-job-prep-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--text-deep-navy);
 }
 
 .cmd-job-prep-sub {
-  font-size: 0.88rem;
-  color: #CBD5E1;
-  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+  line-height: 1.5;
 }
 
 .cmd-setup-grid {
   display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 1.5rem;
+  grid-template-columns: 1fr 360px;
+  gap: 1.6rem;
 }
 
 .cmd-form-space {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
-  margin-top: 1rem;
+  gap: 1.2rem;
+  margin-top: 1.2rem;
 }
 
-/* QOTD CARD */
+/* ── QOTD (QUESTION OF THE DAY) CARD ─────────────────────────────────── */
 .cmd-qotd-card {
-  background: linear-gradient(135deg, #FFFFFF 0%, #FAF9F5 100%);
+  background: var(--card-bg);
   border: 1px solid var(--border-beige);
+  border-radius: 20px;
+  padding: 1.8rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.22s ease;
+}
+
+body.dark .cmd-qotd-card {
+  border-color: rgba(77, 91, 255, 0.25);
 }
 
 .cmd-qotd-badge {
   display: inline-block;
-  padding: 0.25rem 0.65rem;
-  background: var(--bg-ivory-soft);
-  color: var(--text-deep-navy);
+  padding: 0.3rem 0.8rem;
+  background: var(--accent-gold-soft);
+  color: var(--accent-primary);
   border-radius: var(--radius-pill);
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   align-self: flex-start;
-  margin-bottom: 0.75rem;
-  border: 1px solid var(--border-beige);
+  margin-bottom: 0.85rem;
+  border: 1px solid var(--accent-primary);
 }
 
 .cmd-qotd-topic {
-  font-size: 0.85rem;
-  color: var(--text-navy-subtle);
-  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-family: var(--font-mono);
 }
 
 .cmd-qotd-question {
-  font-size: 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--text-deep-navy);
   line-height: 1.5;
-  margin: 0.5rem 0 1rem 0;
+  margin: 0.6rem 0 1.2rem 0;
 }
 
 .cmd-qotd-meta {
-  font-size: 0.82rem;
-  color: var(--text-navy-muted);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-beige);
+  padding-top: 0.85rem;
 }
 
-/* PRACTICE QUESTION CARDS */
+/* ── PRACTICE QUESTION SESSION CARDS ─────────────────────────────────── */
 .cmd-session-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
 }
 
 .cmd-session-bar h2 {
-  font-size: 1.4rem;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
   color: var(--text-deep-navy);
 }
 
 .cmd-session-badge {
-  padding: 0.35rem 0.85rem;
+  padding: 0.4rem 0.95rem;
   border-radius: var(--radius-pill);
-  background: var(--text-deep-navy);
-  color: #FFFFFF;
+  background: var(--card-bg-alt);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-beige);
+  font-family: var(--font-mono);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .cmd-q-list {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.4rem;
 }
 
 .cmd-qcard {
   background: var(--card-bg);
   border: 1px solid var(--border-beige);
-  border-radius: var(--radius-card);
+  border-radius: 18px;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+body.dark .cmd-qcard {
+  border-color: rgba(77, 91, 255, 0.22);
 }
 
 .cmd-qcard__head {
   width: 100%;
-  padding: 1.25rem;
+  padding: 1.3rem;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.1rem;
   text-align: left;
   background: var(--card-bg-alt);
   border-bottom: 1px solid var(--border-beige);
   cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.cmd-qcard__head:hover {
+  background: var(--surface-hover);
 }
 
 .cmd-qcard__num {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--text-deep-navy);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent-button) 0%, var(--accent-primary) 100%);
   color: #FFFFFF;
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+body.dark .cmd-qcard__num {
+  color: #0B1026;
+  font-weight: 900;
 }
 
 .cmd-qcard__title-wrap {
@@ -163,7 +214,8 @@
 }
 
 .cmd-qcard__question {
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-deep-navy);
   display: block;
@@ -171,126 +223,230 @@
 
 .cmd-qcard__chips {
   display: flex;
-  gap: 0.4rem;
-  margin-top: 0.35rem;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
 }
 
 .cmd-qchip {
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
-  background: var(--bg-warm-ivory);
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: var(--card-bg);
   border: 1px solid var(--border-beige);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-navy-subtle);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
 }
 
 .cmd-qchip--diff {
-  background: var(--bg-ivory-soft);
-  color: var(--text-deep-navy);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
 }
 
 .cmd-qcard__chevron {
-  font-size: 0.8rem;
-  color: var(--text-navy-subtle);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
 }
 
 .cmd-qcard__body {
-  padding: 1.25rem;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cmd-textarea {
+  width: 100%;
+  background: var(--card-bg-alt);
+  border: 1.5px solid var(--border-beige);
+  border-radius: 12px;
+  padding: 1rem;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.cmd-textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  background: var(--card-bg);
+  box-shadow: 0 0 0 3px var(--accent-gold-soft);
 }
 
 .cmd-qhint {
-  font-size: 0.85rem;
-  color: var(--text-deep-navy);
-  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  background: var(--accent-gold-soft);
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-beige);
 }
 
 .cmd-answer-reveal {
-  margin-top: 0.85rem;
+  margin-top: 0.4rem;
 }
 
 .cmd-btn-text {
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  color: var(--text-deep-navy);
+  color: var(--accent-primary);
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
+  transition: filter 0.18s ease;
+}
+
+.cmd-btn-text:hover {
+  filter: brightness(1.15);
 }
 
 .cmd-suggested-box {
-  margin-top: 0.5rem;
-  background: var(--bg-ivory-soft);
+  margin-top: 0.6rem;
+  background: var(--card-bg-alt);
   border: 1px solid var(--border-beige);
-  padding: 0.85rem;
-  border-radius: 8px;
-  font-size: 0.88rem;
-  color: var(--text-navy-muted);
+  padding: 1.1rem;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  line-height: 1.6;
 }
 
 .cmd-explanation {
-  margin-top: 0.4rem;
-  color: var(--text-deep-navy);
+  margin-top: 0.6rem;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
 }
 
 .cmd-session-actions {
-  margin-top: 1.5rem;
+  margin-top: 1.8rem;
   display: flex;
   justify-content: flex-end;
+  gap: 1rem;
 }
 
-/* FEEDBACK STAGE */
+/* ── FEEDBACK STAGE ──────────────────────────────────────────────────── */
 .cmd-feedback-hero {
   text-align: center;
-  padding: 2.5rem 1.5rem;
+  padding: 2.8rem 1.8rem;
+  border-radius: 18px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.cmd-feedback-hero--empty {
+  border-top: 4px solid #f59e0b;
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--card-bg) 70%);
+}
+
+.cmd-feedback-hero--low {
+  border-top: 4px solid #ef4444;
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.09) 0%, var(--card-bg) 70%);
+}
+
+.cmd-feedback-hero--medium {
+  border-top: 4px solid #3b82f6;
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, var(--card-bg) 70%);
+}
+
+.cmd-feedback-hero--high {
+  border-top: 4px solid #10b981;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.09) 0%, var(--card-bg) 70%);
+}
+
+.cmd-fb-subtitle {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+  margin-bottom: 0.6rem;
+  font-weight: 500;
 }
 
 .cmd-fb-score-circle {
-  width: 90px;
-  height: 90px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
-  background: var(--bg-ivory-soft);
-  border: 3px solid var(--text-deep-navy);
+  background: var(--card-bg-alt);
+  border: 4px solid var(--accent-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 1rem auto;
+  margin: 1.2rem auto;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+body.dark .cmd-fb-score-circle {
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.3);
+}
+
+.cmd-fb-score-circle--empty {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.28) !important;
+}
+
+.cmd-fb-score-circle--empty .cmd-fb-val {
+  color: #f59e0b !important;
+}
+
+.cmd-fb-score-circle--low {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.35) !important;
+}
+
+.cmd-fb-score-circle--low .cmd-fb-val {
+  color: #ef4444 !important;
+}
+
+.cmd-fb-score-circle--high {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.35) !important;
+}
+
+.cmd-fb-score-circle--high .cmd-fb-val {
+  color: #10b981 !important;
 }
 
 .cmd-fb-val {
-  font-size: 2.2rem;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
   font-weight: 900;
   color: var(--text-deep-navy);
 }
 
 .cmd-fb-max {
-  font-size: 0.9rem;
-  color: var(--text-navy-subtle);
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
 }
 
 .cmd-fb-summary {
-  font-size: 1rem;
-  color: var(--text-navy-muted);
-  max-width: 650px;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 680px;
   margin: 0 auto;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .cmd-fb-list {
   list-style: none;
   padding: 0;
-  font-size: 0.9rem;
+  margin: 0;
+  font-size: 0.94rem;
 }
 
 .cmd-fb-list li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
+  line-height: 1.5;
 }
 
 .cmd-fb-list--good { color: var(--color-success); }
-.cmd-fb-list--warn { color: var(--text-deep-navy); }
+.cmd-fb-list--warn { color: var(--color-warning); }
 
-@media (max-width: 850px) {
+@media (max-width: 880px) {
   .cmd-setup-grid {
     grid-template-columns: 1fr;
   }

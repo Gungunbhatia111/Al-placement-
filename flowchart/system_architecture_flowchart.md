@@ -1,4 +1,4 @@
-# Placement Cell AI Command Center — System Architecture & Flowcharts
+<!-- w2 Placement Cell AI Command Center — System Architecture & Flowcharts -->
 
 This document details **how Job Discovery & Matching works** and **how the Technical Interview Lab operates**, including the AI resilience fallback architecture and full end-to-end candidate data flow.
 

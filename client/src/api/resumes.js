@@ -23,6 +23,15 @@ export async function uploadResume(token, file) {
   return handleResponse(res);
 }
 
+export async function getMyResume(token) {
+  const res = await fetch(`${API_BASE}/resumes/me`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  return handleResponse(res);
+}
+
 export async function analyzeResumeApi(token, { resumeText, jobDescription, targetRole }) {
   const headers = {
     "Content-Type": "application/json",

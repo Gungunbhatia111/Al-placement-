@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import DashboardLayout from "../layouts/DashboardLayout.jsx";
-import { createInterview, submitAnswers, generateFeedback } from "../api/interviews.js";
+import { createInterview, getMyInterviews, submitAnswers, generateFeedback } from "../api/interviews.js";
 import { getQuestionOfTheDay, filterQuestions, ALL_LOCAL_QUESTIONS } from "../questions/index.js";
 import "./InterviewQuestions.css";
 
@@ -111,7 +111,7 @@ export default function InterviewQuestions() {
   const jobContext = location.state || null;
 
   const [stage, setStage] = useState("setup"); // setup | questions | feedback
-  const [company, setCompany] = useState(jobContext?.company || "Google");
+  const [company, setCompany] = useState(jobContext?.company || "");
   const [difficulty, setDifficulty] = useState("medium");
   const [category, setCategory] = useState("All");
   const [interview, setInterview] = useState(null);
@@ -120,9 +120,19 @@ export default function InterviewQuestions() {
   const [loading, setLoading] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
   const [error, setError] = useState("");
+  const [pastInterviews, setPastInterviews] = useState([]);
 
   const qotd = useMemo(() => getQuestionOfTheDay(), []);
   const token = localStorage.getItem("token");
+
+  useEffect(() => {
+    if (!token) return;
+    getMyInterviews(token)
+      .then((list) => {
+        if (Array.isArray(list)) setPastInterviews(list);
+      })
+      .catch(() => {});
+  }, [token]);
 
   useEffect(() => {
     if (jobContext?.company) {
@@ -183,6 +193,11 @@ export default function InterviewQuestions() {
     setError("");
     setLoading(true);
 
+    const totalQ = interview.questions.length;
+    const answeredCount = interview.questions.filter(
+      (q) => (answers[q._id] || "").trim().length > 0
+    ).length;
+
     if (token && !interview._id.startsWith("local-session-")) {
       try {
         const answerList = interview.questions.map((q) => ({
@@ -193,7 +208,10 @@ export default function InterviewQuestions() {
         const fb = await generateFeedback(token, interview._id);
         setFeedback(fb);
         setStage("feedback");
-        triggerConfetti();
+        const overall = fb.scores?.overall ?? 0;
+        if (answeredCount > 0 && overall >= 6) {
+          triggerConfetti();
+        }
         setLoading(false);
         return;
       } catch (err) {
@@ -202,31 +220,56 @@ export default function InterviewQuestions() {
     }
 
     // Local Evaluator Fallback
-    const totalQ = interview.questions.length;
-    const answeredCount = Object.values(answers).filter((a) => (a || "").trim().length > 10).length;
-    const baseScore = Math.min(10, Math.max(3, Math.round((answeredCount / totalQ) * 7 + 3)));
-
-    const fb = {
-      scores: {
-        overall: baseScore,
-        technicalAccuracy: baseScore,
-        communication: Math.max(1, baseScore - 1),
-        confidence: baseScore,
-      },
-      summary: `You answered ${answeredCount} of ${totalQ} questions with detailed responses. Your technical structure is solid. Add specific project metrics to further strengthen your answers.`,
-      strengths: [
-        "Connected responses to the technical problem statement",
-        "Demonstrated familiarity with foundational core concepts",
-      ],
-      improvements: [
-        "Incorporate concrete numbers, dataset sizes, and performance metrics",
-        "State architectural trade-offs explicitly in system design questions",
-      ],
-    };
+    let fb;
+    if (answeredCount === 0) {
+      fb = {
+        scores: {
+          overall: 0,
+          technicalAccuracy: 0,
+          communication: 0,
+          confidence: 0,
+        },
+        status: "unanswered",
+        summary:
+          "Hi, I am Gungun. No answers were provided for any of the interview questions in this session. Because no responses were submitted, I cannot assess your technical expertise or communication skills. Please re-attempt the session and write out your responses!",
+        strengths: [
+          "Session questions loaded and viewed.",
+          "Explored target technical placement topics.",
+        ],
+        improvements: [
+          "Please provide detailed answers to each question before submitting so Gungun AI can evaluate your expertise.",
+          "Aim to write at least 3-4 structured sentences per question using the STAR method.",
+        ],
+      };
+    } else {
+      const baseScore = Math.min(10, Math.max(1, Math.round((answeredCount / totalQ) * 7 + 1)));
+      const isLow = baseScore < 5;
+      fb = {
+        scores: {
+          overall: baseScore,
+          technicalAccuracy: baseScore,
+          communication: Math.max(1, baseScore - 1),
+          confidence: baseScore,
+        },
+        summary: isLow
+          ? `Oh no! You provided brief answers to ${answeredCount} of ${totalQ} questions, but they lacked essential technical depth. Review the gaps below and practice again to boost your score.`
+          : `You answered ${answeredCount} of ${totalQ} questions with detailed responses. Your technical structure is solid. Add specific project metrics to further strengthen your answers.`,
+        strengths: [
+          "Attempted technical questions and engaged with the scenario prompts.",
+          "Demonstrated familiarity with foundational core concepts.",
+        ],
+        improvements: [
+          "Incorporate concrete numbers, dataset sizes, and performance metrics.",
+          "State architectural trade-offs explicitly in system design questions.",
+        ],
+      };
+    }
 
     setFeedback(fb);
     setStage("feedback");
-    triggerConfetti();
+    if (answeredCount > 0 && (fb.scores?.overall ?? 0) >= 6) {
+      triggerConfetti();
+    }
     setLoading(false);
   };
 
@@ -270,18 +313,10 @@ export default function InterviewQuestions() {
           <div className="cmd-setup-grid">
             <div className="command-card">
               <h3>⚙️ Configure Practice Session</h3>
+              <p className="cmd-card-sub" style={{ marginBottom: "1rem" }}>
+                Questions are automatically tailored from your resume&apos;s <b>Projects</b>, <b>Experience</b>, and <b>Technical Skills</b>.
+              </p>
               <form onSubmit={handleStartSession} className="cmd-form-space">
-                <div className="command-field-group">
-                  <label>Target Company</label>
-                  <input
-                    className="command-input"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    placeholder="e.g. Amazon, Google, TCS"
-                    required
-                  />
-                </div>
-
                 <div className="command-grid-2col">
                   <div className="command-field-group">
                     <label>Difficulty</label>
@@ -327,6 +362,35 @@ export default function InterviewQuestions() {
                 <span>Difficulty: <b>{qotd.difficulty}</b></span>
               </div>
             </div>
+
+            {pastInterviews.length > 0 && (
+              <div className="command-card" style={{ gridColumn: "1 / -1" }}>
+                <h3>🕘 Past Mock Interview Sessions ({pastInterviews.length})</h3>
+                <div style={{ display: "grid", gap: "0.6rem", marginTop: "0.75rem" }}>
+                  {pastInterviews.slice(0, 5).map((item) => (
+                    <div
+                      key={item._id}
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        padding: "0.65rem 0.9rem",
+                        borderRadius: "10px",
+                        border: "1px solid var(--border-subtle, rgba(148,163,184,0.2))",
+                      }}
+                    >
+                      <div>
+                        <strong>{item.detectedField || item.company || "Resume-Based Interview"}</strong>{" "}
+                        <span style={{ opacity: 0.75, fontSize: "0.85rem" }}>
+                          • {item.difficulty} • {new Date(item.createdAt).toLocaleDateString()}
+                        </span>
+                      </div>
+                      <span className="cmd-qchip">{item.status}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -334,7 +398,14 @@ export default function InterviewQuestions() {
         {stage === "questions" && interview && (
           <div className="cmd-practice-session">
             <div className="cmd-session-bar">
-              <h2>{interview.company} • Practice Mode ({interview.difficulty})</h2>
+              <div>
+                <h2>{interview.detectedField || interview.company || "Resume-Based Interview"} • ({interview.difficulty})</h2>
+                {interview.detectedSkills?.length > 0 && (
+                  <p style={{ margin: "0.25rem 0 0", fontSize: "0.88rem", opacity: 0.85 }}>
+                    🎯 Tailored to your resume skills: {interview.detectedSkills.slice(0, 6).join(", ")}
+                  </p>
+                )}
+              </div>
               <span className="cmd-session-badge">{interview.questions.length} Questions</span>
             </div>
 
@@ -364,43 +435,100 @@ export default function InterviewQuestions() {
           </div>
         )}
 
-        {/* STAGE 3: FEEDBACK & CELEBRATION */}
-        {stage === "feedback" && feedback && (
-          <div className="cmd-feedback-view">
-            <div className="command-card cmd-feedback-hero">
-              <h2>🎉 Interview Session Complete!</h2>
-              <div className="cmd-fb-score-circle">
-                <span className="cmd-fb-val">{feedback.scores.overall}</span>
-                <span className="cmd-fb-max">/10</span>
+        {/* STAGE 3: FEEDBACK VIEW */}
+        {stage === "feedback" && feedback && (() => {
+          const overall = feedback.scores?.overall ?? 0;
+          const answeredCount = interview?.questions?.filter(
+            (q) => (answers[q._id] || "").trim().length > 0
+          ).length ?? 0;
+
+          // Strict differentiation: unanswered only when zero questions answered or explicitly flagged
+          const isUnanswered = answeredCount === 0 || feedback.status === "unanswered";
+          const isLow = !isUnanswered && overall < 5;
+          const isHigh = !isUnanswered && overall >= 8;
+
+          let heroTitle = "🎉 Interview Session Complete!";
+          let heroSubtitle = null;
+          let heroClass = "cmd-feedback-hero";
+          let circleClass = "cmd-fb-score-circle";
+          let strengthsTitle = "💪 Key Strengths";
+          let improvementsTitle = "⚠️ Actionable Improvements";
+          let buttonText = "Practice Another Session →";
+
+          if (isUnanswered) {
+            heroTitle = "📝 Session Incomplete — No Answers Provided";
+            heroSubtitle = "You submitted the interview without entering any responses.";
+            heroClass = "cmd-feedback-hero cmd-feedback-hero--empty";
+            circleClass = "cmd-fb-score-circle cmd-fb-score-circle--empty";
+            strengthsTitle = "📋 Session Overview";
+            improvementsTitle = "⚡ Steps to Get Your AI Evaluation";
+            buttonText = "🔄 Re-Attempt Session with Answers →";
+          } else if (isLow) {
+            heroTitle = "😟 Oh no! Needs More Practice";
+            heroSubtitle = "Several answers were incorrect or missed key technical principles.";
+            heroClass = "cmd-feedback-hero cmd-feedback-hero--low";
+            circleClass = "cmd-fb-score-circle cmd-fb-score-circle--low";
+            strengthsTitle = "📌 Attempted Points";
+            improvementsTitle = "⚠️ Critical Mistakes & Gaps to Fix";
+            buttonText = "🔁 Try Again & Improve Score →";
+          } else if (isHigh) {
+            heroTitle = "🌟 Outstanding Performance! Interview Cleared!";
+            heroClass = "cmd-feedback-hero cmd-feedback-hero--high";
+            circleClass = "cmd-fb-score-circle cmd-fb-score-circle--high";
+          } else {
+            heroTitle = "👍 Good Effort! Room for Improvement";
+            heroClass = "cmd-feedback-hero cmd-feedback-hero--medium";
+          }
+
+          let displaySummary = feedback.summary || "";
+          if (isUnanswered) {
+            if (!displaySummary || !/no (answer|response)/i.test(displaySummary)) {
+              displaySummary = "Hi, I am Gungun. No answers were provided for any of the interview questions in this session. Because no responses were submitted, I am unable to assess your technical expertise or communication skills. Please re-attempt the mock interview and provide detailed answers so I can provide comprehensive feedback.";
+            }
+          } else if (isLow) {
+            if (!/oh no/i.test(displaySummary)) {
+              displaySummary = `Oh no! ${displaySummary || "Several of your answers were incorrect or lacked necessary technical depth. Review the feedback below and try again to improve your score."}`;
+            }
+          }
+
+          return (
+            <div className="cmd-feedback-view">
+              <div className={`command-card ${heroClass}`}>
+                <h2>{heroTitle}</h2>
+                {heroSubtitle && <p className="cmd-fb-subtitle">{heroSubtitle}</p>}
+                <div className={circleClass}>
+                  <span className="cmd-fb-val">{overall}</span>
+                  <span className="cmd-fb-max">/10</span>
+                </div>
+                <p className="cmd-fb-summary">{displaySummary}</p>
               </div>
-              <p className="cmd-fb-summary">{feedback.summary}</p>
+
+              <div className="command-grid-2col">
+                <div className="command-card">
+                  <h3>{strengthsTitle}</h3>
+                  <ul className="cmd-fb-list cmd-fb-list--good">
+                    {(feedback.strengths || []).map((s, i) => (
+                      <li key={i}>✓ {s}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="command-card">
+                  <h3>{improvementsTitle}</h3>
+                  <ul className="cmd-fb-list cmd-fb-list--warn">
+                    {(feedback.improvements || []).map((imp, i) => (
+                      <li key={i}>⚡ {imp}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <button type="button" className="command-btn command-btn--primary" onClick={handleRestart}>
+                {buttonText}
+              </button>
             </div>
-
-            <div className="command-grid-2col">
-              <div className="command-card">
-                <h3>💪 Key Strengths</h3>
-                <ul className="cmd-fb-list cmd-fb-list--good">
-                  {(feedback.strengths || []).map((s, i) => (
-                    <li key={i}>✓ {s}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="command-card">
-                <h3>⚠️ Actionable Improvements</h3>
-                <ul className="cmd-fb-list cmd-fb-list--warn">
-                  {(feedback.improvements || []).map((imp, i) => (
-                    <li key={i}>⚡ {imp}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <button type="button" className="command-btn command-btn--primary" onClick={handleRestart}>
-              Practice Another Session →
-            </button>
-          </div>
-        )}
+          );
+        })()}
       </div>
     </DashboardLayout>
   );

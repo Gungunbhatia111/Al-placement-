@@ -1,0 +1,78 @@
+AI-Placement-System/
+│
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── AdmitCard.jsx
+│   │   │   ├── GungunChat.jsx
+│   │   │   ├── Header.jsx
+│   │   │   ├── Sidebar.jsx
+│   │   │   └── ...
+│   │   │
+│   │   ├── layouts/
+│   │   │   └── DashboardLayout.jsx
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── InterviewQuestions.jsx
+│   │   │   ├── Jobs.jsx
+│   │   │   ├── Profile.jsx
+│   │   │   ├── ResumeFeedback.jsx
+│   │   │   ├── Login.jsx
+│   │   │   └── Signup.jsx
+│   │   │
+│   │   └── questions/
+│   │       ├── cpp.js
+│   │       ├── dsa.js
+│   │       ├── java.js
+│   │       ├── javascript.js
+│   │       ├── node.js
+│   │       ├── os.js
+│   │       ├── python.js
+│   │       ├── react.js
+│   │       └── sql.js
+│   │
+│   └── vite.config.js
+│
+├── server/
+│   ├── config/
+│   │   └── db.js
+│   │
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── chatController.js
+│   │   ├── interviewController.js
+│   │   └── resumeController.js
+│   │
+│   ├── middleware/
+│   │   ├── authMiddleware.js
+│   │   ├── errorMiddleware.js
+│   │   └── uploadMiddleware.js
+│   │
+│   ├── models/
+│   │   ├── Chat.js
+│   │   ├── Feedback.js
+│   │   ├── Interview.js
+│   │   ├── Resume.js
+│   │   └── User.js
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── chatRoutes.js
+│   │   ├── interviewRoutes.js
+│   │   └── resumeRoutes.js
+│   │
+│   ├── services/
+│   │   └── aiService.js
+│   │
+│   ├── config/
+│   │   └── db.js
+│   │
+│   ├── server.js
+│   ├── package.json
+│   └── .env.example
+│
+├── flowchart/
+│   └── system_architecture_flowchart.md
+│
+└── README.md

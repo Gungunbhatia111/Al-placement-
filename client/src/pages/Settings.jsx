@@ -1,11 +1,12 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import DashboardLayout from "../layouts/DashboardLayout.jsx";
+import { useTheme } from "../context/ThemeContext.jsx";
+import { changePassword, getMe, updateMe } from "../api/auth.js";
 import "./Settings.css";
 
 const STORAGE_KEY = "placementSettings";
 
 const defaultSettings = {
-  theme: localStorage.getItem("theme") || "system",
   fontSize: "normal",
   reducedMotion: false,
   newJobs: true,
@@ -26,22 +27,7 @@ function readSettings() {
   }
 }
 
-function ApplyTheme(themeMode) {
-  localStorage.setItem("theme", themeMode);
-  const isDark =
-    themeMode === "dark" ||
-    (themeMode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-  if (isDark) {
-    document.documentElement.classList.add("dark");
-    document.body.classList.add("dark");
-  } else {
-    document.documentElement.classList.remove("dark");
-    document.body.classList.remove("dark");
-  }
-}
-
-function iOSToggle({ label, desc, checked, onChange }) {
+function IOSToggle({ label, desc, checked, onChange }) {
   return (
     <div className="cmd-setting-row">
       <div className="cmd-setting-info">
@@ -62,8 +48,37 @@ function iOSToggle({ label, desc, checked, onChange }) {
 }
 
 export default function Settings() {
+  const { theme, setTheme } = useTheme();
   const [settings, setSettings] = useState(readSettings);
   const [toastMessage, setToastMessage] = useState("");
+
+  // Password state
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordStatus, setPasswordStatus] = useState(null);
+  const [passwordLoading, setPasswordLoading] = useState(false);
+
+  const token = localStorage.getItem("token");
+
+  useEffect(() => {
+    document.documentElement.style.fontSize =
+      settings.fontSize === "compact" ? "14px" : settings.fontSize === "large" ? "18px" : "16px";
+    document.documentElement.dataset.reducedMotion = settings.reducedMotion ? "true" : "false";
+  }, [settings.fontSize, settings.reducedMotion]);
+
+  useEffect(() => {
+    if (!token) return;
+    getMe(token)
+      .then((user) => {
+        if (user?.settings) {
+          const merged = { ...defaultSettings, ...user.settings };
+          setSettings(merged);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        }
+      })
+      .catch(() => {});
+  }, [token]);
 
   const showToast = (msg) => {
     setToastMessage(msg);
@@ -74,20 +89,53 @@ export default function Settings() {
     setSettings((prev) => {
       const next = { ...prev, [field]: value };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      if (token) {
+        updateMe(token, { settings: next }).catch(() => {});
+      }
       return next;
     });
     showToast("Preferences Updated Successfully");
   };
 
   const handleThemeChange = (newTheme) => {
-    updateField("theme", newTheme);
-    ApplyTheme(newTheme);
+    setTheme(newTheme);
+    showToast(`Theme switched to ${newTheme === "dark" ? "Futuristic AI (Dark)" : newTheme === "light" ? "Cozy Lavender (Light)" : "System Default"}`);
+  };
+
+  const handlePasswordSubmit = async (e) => {
+    e.preventDefault();
+    setPasswordStatus(null);
+
+    if (newPassword.length < 6) {
+      setPasswordStatus({ type: "error", message: "New password must be at least 6 characters long." });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPasswordStatus({ type: "error", message: "New passwords do not match." });
+      return;
+    }
+
+    setPasswordLoading(true);
+    try {
+      await changePassword(token, { currentPassword, newPassword });
+      setPasswordStatus({ type: "success", message: "Password updated successfully!" });
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+    } catch (err) {
+      setPasswordStatus({ type: "error", message: err.message || "Failed to update password." });
+    } finally {
+      setPasswordLoading(false);
+    }
   };
 
   const handleResetData = () => {
-    if (window.confirm("Reset all local settings and preferences to default?")) {
+    if (window.confirm("Reset all candidate local preferences to defaults?")) {
       localStorage.removeItem(STORAGE_KEY);
       setSettings(defaultSettings);
+      if (token) {
+        updateMe(token, { settings: defaultSettings }).catch(() => {});
+      }
       handleThemeChange("system");
       showToast("Settings Reset to Defaults");
     }
@@ -113,7 +161,7 @@ export default function Settings() {
             <span className="command-profile-eyebrow">Account Preferences</span>
             <h1 className="command-profile-title">System Settings & Customization</h1>
             <p className="command-profile-sub">
-              Manage appearance, dark mode theme, notification alerts, privacy preferences, and local data.
+              Manage appearance, visual theme, notification alerts, security credentials, and data privacy.
             </p>
           </div>
         </div>
@@ -130,168 +178,159 @@ export default function Settings() {
           <div className="cmd-card-title-row">
             <span className="cmd-section-icon">🎨</span>
             <div>
-              <h3>Appearance & Visual Theme</h3>
-              <p className="cmd-card-sub">Select your preferred color mode and visual layout options.</p>
+              <h3>Visual Theme & Palette</h3>
+              <p className="cmd-card-sub">Choose between the Cozy Lavender light experience or the Futuristic AI dark mode.</p>
             </div>
           </div>
 
           <div className="cmd-theme-grid">
             <button
               type="button"
-              className={`cmd-theme-option ${settings.theme === "light" ? "cmd-theme-option--active" : ""}`}
+              className={`cmd-theme-option ${theme === "light" ? "cmd-theme-option--active" : ""}`}
               onClick={() => handleThemeChange("light")}
             >
-              <span className="cmd-theme-icon">☀️</span>
-              <strong>Light Mode</strong>
-              <span className="cmd-theme-desc">Warm Ivory #FDFBF7</span>
+              <span className="cmd-theme-icon">🌸</span>
+              <strong>Cozy Lavender</strong>
+              <span className="cmd-theme-desc">Light Mode • Lavender Surfaces (#EEE7FF) & Warm Violet (#8B72D9)</span>
             </button>
 
             <button
               type="button"
-              className={`cmd-theme-option ${settings.theme === "dark" ? "cmd-theme-option--active" : ""}`}
+              className={`cmd-theme-option ${theme === "dark" ? "cmd-theme-option--active" : ""}`}
               onClick={() => handleThemeChange("dark")}
             >
-              <span className="cmd-theme-icon">🌙</span>
-              <strong>Dark Mode</strong>
-              <span className="cmd-theme-desc">Deep Charcoal #0F172A</span>
+              <span className="cmd-theme-icon">🌌</span>
+              <strong>Futuristic AI</strong>
+              <span className="cmd-theme-desc">Dark Mode • Deep Navy (#0B1026) & Neon Blue (#00D4FF)</span>
             </button>
 
             <button
               type="button"
-              className={`cmd-theme-option ${settings.theme === "system" ? "cmd-theme-option--active" : ""}`}
+              className={`cmd-theme-option ${theme === "system" ? "cmd-theme-option--active" : ""}`}
               onClick={() => handleThemeChange("system")}
             >
               <span className="cmd-theme-icon">💻</span>
-              <strong>System Default</strong>
-              <span className="cmd-theme-desc">Matches OS Preference</span>
+              <strong>System Automatic</strong>
+              <span className="cmd-theme-desc">Automatically synchronizes with your device display settings</span>
             </button>
           </div>
-
-          <div className="cmd-settings-divider" />
-
-          <div className="command-grid-2col">
-            <div className="command-field-group">
-              <label>Interface Font Size</label>
-              <select
-                className="command-input"
-                value={settings.fontSize}
-                onChange={(e) => updateField("fontSize", e.target.value)}
-              >
-                <option value="normal">Normal (Default)</option>
-                <option value="compact">Compact (Dense)</option>
-                <option value="large">Large (High Legibility)</option>
-              </select>
-            </div>
-
-            <iOSToggle
-              label="Reduced Motion"
-              desc="Minimize transition effects and card animations."
-              checked={settings.reducedMotion}
-              onChange={() => updateField("reducedMotion", !settings.reducedMotion)}
-            />
-          </div>
         </section>
 
-        {/* 2. NOTIFICATIONS CARD */}
-        <section className="command-card cmd-settings-card">
-          <div className="cmd-card-title-row">
-            <span className="cmd-section-icon">🔔</span>
-            <div>
-              <h3>Notification Alerts</h3>
-              <p className="cmd-card-sub">Control how you receive job matches and practice reminders.</p>
-            </div>
-          </div>
-
-          <div className="cmd-settings-group">
-            <iOSToggle
-              label="New Job Matches"
-              desc="Notify when high-match job openings are published to the portal."
-              checked={settings.newJobs}
-              onChange={() => updateField("newJobs", !settings.newJobs)}
-            />
-
-            <iOSToggle
-              label="Interview Reminders"
-              desc="Remind me to complete timed mock sessions before scheduled drives."
-              checked={settings.interviewReminders}
-              onChange={() => updateField("interviewReminders", !settings.interviewReminders)}
-            />
-
-            <iOSToggle
-              label="Resume Tips & Gap Alerts"
-              desc="Show personalized ATS improvement suggestions on dashboard."
-              checked={settings.resumeTips}
-              onChange={() => updateField("resumeTips", !settings.resumeTips)}
-            />
-
-            <iOSToggle
-              label="Weekly Placement Digest"
-              desc="Summarize weekly job applications, mock scores, and streak data."
-              checked={settings.weeklyDigest}
-              onChange={() => updateField("weeklyDigest", !settings.weeklyDigest)}
-            />
-          </div>
-        </section>
-
-        {/* 3. PRIVACY & SECURITY CARD */}
+        {/* 2. SECURITY & PASSWORD MANAGEMENT */}
         <section className="command-card cmd-settings-card">
           <div className="cmd-card-title-row">
             <span className="cmd-section-icon">🔒</span>
             <div>
-              <h3>Privacy & Candidate Visibility</h3>
-              <p className="cmd-card-sub">Control profile visibility for recruiters and placement cell admins.</p>
+              <h3>Account Security & Password</h3>
+              <p className="cmd-card-sub">Change your candidate password with verified encryption.</p>
             </div>
           </div>
 
-          <div className="cmd-settings-group">
-            <iOSToggle
-              label="Placement Profile Visible"
-              desc="Allow campus placement officers to view verified readiness score."
-              checked={settings.profileVisible}
-              onChange={() => updateField("profileVisible", !settings.profileVisible)}
-            />
+          {passwordStatus && (
+            <div className={`auth-notice-banner ${passwordStatus.type === "error" ? "auth-notice-banner--error" : "auth-notice-banner--info"}`}>
+              <span>{passwordStatus.message}</span>
+            </div>
+          )}
 
-            <iOSToggle
-              label="Show Preferred Location"
-              desc="Include location preferences in automated job match scoring."
-              checked={settings.showLocation}
-              onChange={() => updateField("showLocation", !settings.showLocation)}
-            />
+          <form onSubmit={handlePasswordSubmit} className="cmd-settings-password-form">
+            <div className="command-field-group">
+              <label className="cmd-input-label">Current Password</label>
+              <input
+                type="password"
+                className="command-input"
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                placeholder="••••••••"
+                required
+              />
+            </div>
 
-            <iOSToggle
-              label="Show Expected LPA Preference"
-              desc="Display expected compensation range in corporate match metrics."
-              checked={settings.showPackagePreference}
-              onChange={() => updateField("showPackagePreference", !settings.showPackagePreference)}
+            <div className="command-grid-2col">
+              <div className="command-field-group">
+                <label className="cmd-input-label">New Password</label>
+                <input
+                  type="password"
+                  className="command-input"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="At least 6 characters"
+                  required
+                />
+              </div>
+
+              <div className="command-field-group">
+                <label className="cmd-input-label">Confirm New Password</label>
+                <input
+                  type="password"
+                  className="command-input"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Repeat new password"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="cmd-action-align-right">
+              <button
+                type="submit"
+                className="command-btn command-btn--primary"
+                disabled={passwordLoading}
+              >
+                {passwordLoading ? "Updating..." : "Update Security Password"}
+              </button>
+            </div>
+          </form>
+        </section>
+
+        {/* 3. NOTIFICATION ALERTS */}
+        <section className="command-card cmd-settings-card">
+          <div className="cmd-card-title-row">
+            <span className="cmd-section-icon">🔔</span>
+            <div>
+              <h3>Campus Drive & Interview Alerts</h3>
+              <p className="cmd-card-sub">Configure email and real-time reminders for placement drives.</p>
+            </div>
+          </div>
+
+          <div className="cmd-settings-list">
+            <IOSToggle
+              label="New Job Openings"
+              desc="Receive notifications when a company drive matches your target role and skills"
+              checked={settings.newJobs}
+              onChange={() => updateField("newJobs", !settings.newJobs)}
+            />
+            <IOSToggle
+              label="Interview Practice Reminders"
+              desc="Get daily reminders to solve the Question of the Day and maintain your streak"
+              checked={settings.interviewReminders}
+              onChange={() => updateField("interviewReminders", !settings.interviewReminders)}
+            />
+            <IOSToggle
+              label="ATS Resume Audit Tips"
+              desc="Alerts when ATS score drops below benchmark or missing keywords are detected"
+              checked={settings.resumeTips}
+              onChange={() => updateField("resumeTips", !settings.resumeTips)}
             />
           </div>
         </section>
 
-        {/* 4. ACCOUNT & DATA SETTINGS CARD */}
+        {/* 4. DATA MANAGEMENT & PRIVACY */}
         <section className="command-card cmd-settings-card">
           <div className="cmd-card-title-row">
-            <span className="cmd-section-icon">🔑</span>
+            <span className="cmd-section-icon">🛡️</span>
             <div>
-              <h3>Account & Local Data Management</h3>
-              <p className="cmd-card-sub">Manage client-side cache, backup preferences, and reset data.</p>
+              <h3>Data Management & Export</h3>
+              <p className="cmd-card-sub">Export or reset your local candidate configuration data.</p>
             </div>
           </div>
 
-          <div className="cmd-data-actions">
-            <button
-              type="button"
-              className="command-btn command-btn--secondary"
-              onClick={handleExportData}
-            >
+          <div className="cmd-danger-actions">
+            <button type="button" className="command-btn command-btn--secondary" onClick={handleExportData}>
               📥 Export Candidate Preferences (JSON)
             </button>
-
-            <button
-              type="button"
-              className="command-btn command-btn--danger"
-              onClick={handleResetData}
-            >
-              ⚠️ Reset Local Settings to Defaults
+            <button type="button" className="command-btn command-btn--secondary cmd-btn--danger" onClick={handleResetData}>
+              ⚠️ Reset Preferences to Defaults
             </button>
           </div>
         </section>
